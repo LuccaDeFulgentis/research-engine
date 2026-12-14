@@ -1,0 +1,12 @@
+# Environment variables
+.env
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Frontend
+node_modules/
+.next/
