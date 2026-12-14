@@ -3,7 +3,8 @@ from pubmed import (
     search_papers,
     fetch_papers,
     normalize_papers,
-    search_literature
+    search_literature,
+    clean_text
 )
 
 # Sample publication data
@@ -71,7 +72,7 @@ def test_normalize_papers():
     assert results[0]["abstract"] == "Sample abstract."
     assert results[0]["authors"] == ["John Smith"]
     assert results[0]["journal"] == "Medical Journal"
-    assert results[0]["year"] == "2026"
+    assert results[0]["year"] == 2026
     assert results[0]["doi"] is None
     assert results[0]["url"] == "https://pubmed.ncbi.nlm.nih.gov/12345/"
 
@@ -95,3 +96,11 @@ def test_search_literature():
 
                 assert len(results) == 1
                 assert results[0]["pmid"] == "12345"
+
+
+# Test HTML removal
+def test_clean_text():
+    assert clean_text("<i>VEGFA</i>") == "VEGFA"
+    assert clean_text("Research &amp; Medicine") == "Research & Medicine"
+    assert clean_text("  MRI Research  ") == "MRI Research"
+    assert clean_text("") == ""

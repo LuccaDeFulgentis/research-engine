@@ -2,6 +2,7 @@ from fastapi.testclient import TestClient
 from unittest.mock import patch
 from urllib.error import URLError
 from main import app
+from sqlalchemy.exc import SQLAlchemyError
 
 # Initialize test client
 client = TestClient(app)
@@ -17,10 +18,11 @@ def test_root():
 
 # Test search endpoint
 def test_search():
-    with patch("main.search_literature") as mock_search:
-        mock_search.return_value = [
-            {"pmid": "12345", "title": "MRI Research"}
-        ]
+    with patch("main.search_literature") as mock_search, \
+         patch("main.save_publications") as mock_save:
+
+        papers = [{"pmid": "12345", "title": "MRI Research"}]
+        mock_search.return_value = papers
 
         response = client.get("/search?query=MRI&limit=1")
 
@@ -28,17 +30,17 @@ def test_search():
         assert response.json() == {
             "query": "MRI",
             "count": 1,
-            "papers": [
-                {"pmid": "12345", "title": "MRI Research"}
-            ]
+            "papers": papers
         }
 
         mock_search.assert_called_once_with("MRI", 1)
-
+        mock_save.assert_called_once_with(papers)
 
 # Test empty search results
 def test_empty_results():
-    with patch("main.search_literature") as mock_search:
+    with patch("main.search_literature") as mock_search, \
+         patch("main.save_publications") as mock_save:
+
         mock_search.return_value = []
 
         response = client.get("/search?query=MRI")
@@ -46,6 +48,8 @@ def test_empty_results():
         assert response.status_code == 200
         assert response.json()["count"] == 0
         assert response.json()["papers"] == []
+
+        mock_save.assert_called_once_with([])
 
 
 # Test missing query
@@ -71,4 +75,23 @@ def test_search_failure():
         assert response.status_code == 502
         assert response.json() == {
             "detail": "Unable to retrieve publications from PubMed"
+        }
+
+
+# Test database failure
+def test_database_failure():
+    with patch("main.search_literature") as mock_search, \
+         patch("main.save_publications") as mock_save:
+
+        mock_search.return_value = [
+            {"pmid": "12345", "title": "MRI Research"}
+        ]
+
+        mock_save.side_effect = SQLAlchemyError("Database unavailable")
+
+        response = client.get("/search?query=MRI")
+
+        assert response.status_code == 503
+        assert response.json() == {
+            "detail": "Database unavailable"
         }

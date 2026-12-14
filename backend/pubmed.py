@@ -2,10 +2,19 @@ import os
 from Bio import Entrez
 from dotenv import load_dotenv
 from pprint import pprint
+import re
+import html
 
 # Load environment variables
 load_dotenv()
 Entrez.email = os.getenv("NCBI_EMAIL")
+
+
+# Remove HTML tags and decode HTML entities
+def clean_text(text: str) -> str:
+    text = re.sub(r"<[^>]+>", "", text)
+    text = html.unescape(text)
+    return text.strip()
 
 
 # Search PubMed for limit (int) amount of papers related to query (string).
@@ -49,18 +58,18 @@ def normalize_papers(papers):
 
         # Extract publication ID and title
         pmid = str(citation["PMID"])
-        title = str(article["ArticleTitle"])
+        title = clean_text(str(article["ArticleTitle"]))
 
         # Extract abstract
         abstract = article.get("Abstract", {}).get("AbstractText", [])
-        abstract_text = " ".join(abstract)
+        abstract_text = clean_text(" ".join(abstract))
 
         # Extract journal
         journal = str(article["Journal"]["Title"])
 
         # Extract publication year
         pub_date = article["Journal"]["JournalIssue"]["PubDate"]
-        year = str(pub_date.get("Year", ""))
+        year = int(pub_date["Year"]) if pub_date.get("Year") else None
 
         # Extract authors
         authors = []
