@@ -1,6 +1,8 @@
 from sqlalchemy import String, Text, Integer, ARRAY
 from sqlalchemy.orm import Mapped, mapped_column
+from pgvector.sqlalchemy import Vector
 from database import Base
+
 
 class Publication(Base):
     __tablename__ = "publications"
@@ -13,3 +15,4 @@ class Publication(Base):
     year: Mapped[int | None] = mapped_column(Integer)
     doi: Mapped[str | None] = mapped_column(String)
     url: Mapped[str] = mapped_column(String)
+    embedding: Mapped[list[float] | None] = mapped_column(Vector(384))

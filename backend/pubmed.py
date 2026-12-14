@@ -12,7 +12,7 @@ Entrez.email = os.getenv("NCBI_EMAIL")
 
 # Remove HTML tags and decode HTML entities
 def clean_text(text: str) -> str:
-    text = re.sub(r"<[^>]+>", "", text)
+    text = re.sub(r"</?[a-zA-Z][a-zA-Z0-9]*\b[^>]*>", "", text)
     text = html.unescape(text)
     return text.strip()
 

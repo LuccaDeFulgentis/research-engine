@@ -36,6 +36,7 @@ def test_search():
         mock_search.assert_called_once_with("MRI", 1)
         mock_save.assert_called_once_with(papers)
 
+
 # Test empty search results
 def test_empty_results():
     with patch("main.search_literature") as mock_search, \
@@ -95,3 +96,40 @@ def test_database_failure():
         assert response.json() == {
             "detail": "Database unavailable"
         }
+
+
+# Test semantic search with empty results
+@patch("main.search_semantic")
+def test_semantic_search(mock_search):
+    mock_search.return_value = []
+
+    response = client.get(
+        "/search/semantic?query=Alzheimer MRI&limit=5"
+    )
+
+    assert response.status_code == 200
+    assert response.json()["count"] == 0
+    assert response.json()["papers"] == []
+
+    mock_search.assert_called_once_with("Alzheimer MRI", 5)
+
+
+# Test invalid semantic search limit
+def test_semantic_invalid_limit():
+    response = client.get(
+        "/search/semantic?query=Alzheimer MRI&limit=101"
+    )
+
+    assert response.status_code == 422
+
+
+# Test semantic search database failure
+@patch("main.search_semantic")
+def test_semantic_database_failure(mock_search):
+    mock_search.side_effect = SQLAlchemyError("Database unavailable")
+
+    response = client.get(
+        "/search/semantic?query=Alzheimer MRI"
+    )
+
+    assert response.status_code == 503

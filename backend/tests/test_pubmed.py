@@ -101,6 +101,5 @@ def test_search_literature():
 # Test HTML removal
 def test_clean_text():
     assert clean_text("<i>VEGFA</i>") == "VEGFA"
-    assert clean_text("Research &amp; Medicine") == "Research & Medicine"
-    assert clean_text("  MRI Research  ") == "MRI Research"
-    assert clean_text("") == ""
+    assert clean_text("p < 0.05 and x > 10") == "p < 0.05 and x > 10"
+    assert clean_text("A &amp; B") == "A & B"

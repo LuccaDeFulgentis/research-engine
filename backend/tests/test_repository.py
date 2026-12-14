@@ -4,7 +4,14 @@ from sqlalchemy import create_engine, select
 from sqlalchemy.orm import sessionmaker
 from database import Base, DATABASE_URL
 from models import Publication
-from repository import save_publications, get_publication, get_publications
+from repository import (
+    save_publications,
+    get_publication,
+    get_publications,
+    get_unembedded_publications,
+    save_embedding,
+    semantic_search
+)
 
 # Configure test database
 test_engine = create_engine(
@@ -99,3 +106,52 @@ def test_get_publications():
 
     assert len(papers) == 1
     assert papers[0].pmid == "12345"
+
+
+# Test saving publication embeddings
+def test_save_embedding():
+    save_publications([sample_paper])
+
+    embedding = [1.0] + [0.0] * 383
+    save_embedding("12345", embedding)
+
+    paper = get_publication("12345")
+
+    assert paper.embedding is not None
+    assert len(paper.embedding) == 384
+    assert paper.embedding[0] == 1.0
+
+
+# Test retrieving publications without embeddings
+def test_get_unembedded_publications():
+    save_publications([sample_paper])
+
+    papers = get_unembedded_publications()
+    assert len(papers) == 1
+
+    save_embedding("12345", [1.0] + [0.0] * 383)
+
+    assert len(get_unembedded_publications()) == 0
+
+
+# Test semantic search ranking and cosine distance
+def test_semantic_search():
+    second_paper = {**sample_paper, "pmid": "67890"}
+
+    save_publications([sample_paper, second_paper])
+
+    # Create synthetic embeddings
+    first_embedding = [1.0, 0.0] + [0.0] * 382
+    second_embedding = [0.0, 1.0] + [0.0] * 382
+
+    save_embedding("12345", first_embedding)
+    save_embedding("67890", second_embedding)
+
+    results = semantic_search(first_embedding, 2)
+
+    # Verify ranking and distances
+    assert len(results) == 2
+    assert results[0][0].pmid == "12345"
+    assert results[1][0].pmid == "67890"
+    assert results[0][1] == pytest.approx(0.0)
+    assert results[1][1] == pytest.approx(1.0)

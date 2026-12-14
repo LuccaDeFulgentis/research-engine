@@ -3,6 +3,7 @@ from urllib.error import URLError
 from pubmed import search_literature
 from repository import save_publications
 from sqlalchemy.exc import SQLAlchemyError
+from retrieval import search_semantic
 
 # Initialize API
 app = FastAPI(title="Research Engine API")
@@ -33,3 +34,32 @@ def search(query: str, limit: int = Query(10, ge=1, le=100)):
         )
 
     return {"query": query, "count": len(papers), "papers": papers}
+
+
+@app.get("/search/semantic")
+def semantic_search(query: str, limit: int = Query(10, ge=1, le=100)):
+    try:
+        results = search_semantic(query, limit)
+    except SQLAlchemyError:
+        raise HTTPException(status_code=503, detail="Database unavailable")
+
+    papers = []
+
+    for paper, distance in results:
+        papers.append({
+            "pmid": paper.pmid,
+            "title": paper.title,
+            "abstract": paper.abstract,
+            "authors": paper.authors,
+            "journal": paper.journal,
+            "year": paper.year,
+            "doi": paper.doi,
+            "url": paper.url,
+            "score": float(1 - distance)
+        })
+
+    return {
+        "query": query,
+        "count": len(papers),
+        "papers": papers
+    }
