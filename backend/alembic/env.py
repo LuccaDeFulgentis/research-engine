@@ -1,7 +1,7 @@
 from logging.config import fileConfig
 
-from database import Base, engine
-import models
+from backend.db.database import Base, engine
+import backend.db.models as models
 
 from alembic import context
 

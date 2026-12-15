@@ -1,10 +1,10 @@
 from types import SimpleNamespace
 from unittest.mock import patch
-from reranker import rerank, search_reranked
+from retrieval.reranker import rerank, search_reranked
 
 
 # Test reranking by predicted relevance
-@patch("reranker.model.predict")
+@patch("retrieval.reranker.model.predict")
 def test_rerank(mock_predict):
     paper_a = SimpleNamespace(
         pmid="12345",
@@ -40,8 +40,8 @@ def test_empty_results():
 
 
 # Test reranked search orchestration
-@patch("reranker.rerank")
-@patch("reranker.search_hybrid")
+@patch("retrieval.reranker.rerank")
+@patch("retrieval.reranker.search_hybrid")
 def test_search_reranked(mock_hybrid, mock_rerank):
     mock_hybrid.return_value = []
     mock_rerank.return_value = []

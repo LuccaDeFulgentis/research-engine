@@ -1,5 +1,5 @@
-from pubmed import search_literature
-from repository import save_publications
+from ingestion.pubmed import search_literature
+from db.repository import save_publications
 
 # Define medical research topics
 topics = [

@@ -1,5 +1,5 @@
-from embeddings import generate_embedding
-from repository import get_unembedded_publications, save_embedding
+from retrieval.embeddings import generate_embedding
+from db.repository import get_unembedded_publications, save_embedding
 
 
 # Generate embeddings for stored publications

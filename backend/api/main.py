@@ -1,9 +1,9 @@
 from fastapi import FastAPI, Query, HTTPException
 from urllib.error import URLError
-from pubmed import search_literature
-from repository import save_publications
+from ingestion.pubmed import search_literature
+from db.repository import save_publications
 from sqlalchemy.exc import SQLAlchemyError
-from retrieval import search_semantic
+from retrieval.semantic_search import search_semantic
 
 # Initialize API
 app = FastAPI(title="Research Engine API")

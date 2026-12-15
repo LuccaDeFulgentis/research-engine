@@ -1,7 +1,7 @@
 from fastapi.testclient import TestClient
 from unittest.mock import patch
 from urllib.error import URLError
-from main import app
+from api.main import app
 from sqlalchemy.exc import SQLAlchemyError
 
 # Initialize test client
@@ -18,8 +18,8 @@ def test_root():
 
 # Test search endpoint
 def test_search():
-    with patch("main.search_literature") as mock_search, \
-         patch("main.save_publications") as mock_save:
+    with patch("api.main.search_literature") as mock_search, \
+         patch("api.main.save_publications") as mock_save:
 
         papers = [{"pmid": "12345", "title": "MRI Research"}]
         mock_search.return_value = papers
@@ -39,8 +39,8 @@ def test_search():
 
 # Test empty search results
 def test_empty_results():
-    with patch("main.search_literature") as mock_search, \
-         patch("main.save_publications") as mock_save:
+    with patch("api.main.search_literature") as mock_search, \
+         patch("api.main.save_publications") as mock_save:
 
         mock_search.return_value = []
 
@@ -68,7 +68,7 @@ def test_invalid_limit():
 
 # Test PubMed connection failure
 def test_search_failure():
-    with patch("main.search_literature") as mock_search:
+    with patch("api.main.search_literature") as mock_search:
         mock_search.side_effect = URLError("Connection failed")
 
         response = client.get("/search?query=MRI")
@@ -81,8 +81,8 @@ def test_search_failure():
 
 # Test database failure
 def test_database_failure():
-    with patch("main.search_literature") as mock_search, \
-         patch("main.save_publications") as mock_save:
+    with patch("api.main.search_literature") as mock_search, \
+         patch("api.main.save_publications") as mock_save:
 
         mock_search.return_value = [
             {"pmid": "12345", "title": "MRI Research"}
@@ -99,7 +99,7 @@ def test_database_failure():
 
 
 # Test semantic search with empty results
-@patch("main.search_semantic")
+@patch("api.main.search_semantic")
 def test_semantic_search(mock_search):
     mock_search.return_value = []
 
@@ -124,7 +124,7 @@ def test_semantic_invalid_limit():
 
 
 # Test semantic search database failure
-@patch("main.search_semantic")
+@patch("api.main.search_semantic")
 def test_semantic_database_failure(mock_search):
     mock_search.side_effect = SQLAlchemyError("Database unavailable")
 

@@ -2,9 +2,9 @@ import pytest
 from unittest.mock import patch
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import sessionmaker
-from database import Base, DATABASE_URL
-from models import Publication
-from repository import (
+from db.database import Base, DATABASE_URL
+from db.models import Publication
+from db.repository import (
     save_publications,
     get_publication,
     get_publications,
@@ -37,7 +37,7 @@ sample_paper = {
 def setup_database():
     Base.metadata.create_all(test_engine)
 
-    with patch("repository.SessionLocal", TestSession):
+    with patch("db.repository.SessionLocal", TestSession):
         yield
 
     Base.metadata.drop_all(test_engine)

@@ -1,5 +1,5 @@
 from unittest.mock import patch
-from pubmed import (
+from ingestion.pubmed import (
     search_papers,
     fetch_papers,
     normalize_papers,
@@ -39,8 +39,8 @@ sample_papers = {
 
 # Test searching for paper IDs
 def test_search_papers():
-    with patch("pubmed.Entrez.esearch"):
-        with patch("pubmed.Entrez.read") as mock_read:
+    with patch("ingestion.pubmed.Entrez.esearch"):
+        with patch("ingestion.pubmed.Entrez.read") as mock_read:
             mock_read.return_value = {"IdList": ["12345"]}
 
             assert search_papers("MRI", 1) == ["12345"]
@@ -48,8 +48,8 @@ def test_search_papers():
 
 # Test fetching publication data
 def test_fetch_papers():
-    with patch("pubmed.Entrez.efetch"):
-        with patch("pubmed.Entrez.read") as mock_read:
+    with patch("ingestion.pubmed.Entrez.efetch"):
+        with patch("ingestion.pubmed.Entrez.read") as mock_read:
             mock_read.return_value = sample_papers
 
             assert fetch_papers(["12345"]) == sample_papers
@@ -57,7 +57,7 @@ def test_fetch_papers():
 
 # Test fetching with no IDs
 def test_fetch_empty_papers():
-    with patch("pubmed.Entrez.efetch") as mock_fetch:
+    with patch("ingestion.pubmed.Entrez.efetch") as mock_fetch:
         assert fetch_papers([]) == {"PubmedArticle": []}
         mock_fetch.assert_not_called()
 
@@ -84,9 +84,9 @@ def test_normalize_empty_papers():
 
 # Test the entire pipeline
 def test_search_literature():
-    with patch("pubmed.Entrez.esearch"):
-        with patch("pubmed.Entrez.efetch"):
-            with patch("pubmed.Entrez.read") as mock_read:
+    with patch("ingestion.pubmed.Entrez.esearch"):
+        with patch("ingestion.pubmed.Entrez.efetch"):
+            with patch("ingestion.pubmed.Entrez.read") as mock_read:
                 mock_read.side_effect = [
                     {"IdList": ["12345"]},
                     sample_papers

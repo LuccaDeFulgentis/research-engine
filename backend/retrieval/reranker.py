@@ -1,5 +1,5 @@
 from sentence_transformers import CrossEncoder
-from hybrid_search import search_hybrid, build_bm25_index
+from retrieval.hybrid_search import search_hybrid, build_bm25_index
 
 
 # Load pretrained reranking model

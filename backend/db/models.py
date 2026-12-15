@@ -1,7 +1,7 @@
 from sqlalchemy import String, Text, Integer, ARRAY
 from sqlalchemy.orm import Mapped, mapped_column
 from pgvector.sqlalchemy import Vector
-from database import Base
+from db.database import Base
 
 
 class Publication(Base):

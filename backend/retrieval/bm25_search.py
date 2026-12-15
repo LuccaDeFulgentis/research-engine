@@ -1,6 +1,6 @@
 import re
 from rank_bm25 import BM25Okapi
-from repository import get_publications
+from db.repository import get_publications
 
 
 # Normalize and tokenize text

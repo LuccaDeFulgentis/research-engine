@@ -1,7 +1,7 @@
 import pytest
 from types import SimpleNamespace
 from unittest.mock import patch
-from hybrid_search import reciprocal_rank_fusion, search_hybrid
+from retrieval.hybrid_search import reciprocal_rank_fusion, search_hybrid
 
 
 # Test reciprocal rank fusion
@@ -26,8 +26,8 @@ def test_empty_rankings():
 
 
 # Test hybrid search orchestration
-@patch("hybrid_search.search_bm25")
-@patch("hybrid_search.search_semantic")
+@patch("retrieval.hybrid_search.search_bm25")
+@patch("retrieval.hybrid_search.search_semantic")
 def test_search_hybrid(mock_semantic, mock_bm25):
     paper = SimpleNamespace(pmid="12345")
 

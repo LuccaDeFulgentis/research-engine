@@ -1,10 +1,10 @@
 from unittest.mock import patch
-from retrieval import search_semantic
+from retrieval.semantic_search import search_semantic
 
 
 # Test semantic search orchestration
-@patch("retrieval.semantic_search")
-@patch("retrieval.generate_embedding")
+@patch("retrieval.semantic_search.semantic_search")
+@patch("retrieval.semantic_search.generate_embedding")
 def test_search_semantic(mock_embedding, mock_search):
 
     # Create a synthetic embedding

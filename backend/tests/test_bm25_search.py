@@ -1,6 +1,6 @@
 from types import SimpleNamespace
 from unittest.mock import patch
-from bm25_search import tokenize, search_bm25
+from retrieval.bm25_search import tokenize, search_bm25
 
 
 # Test text tokenization
@@ -11,7 +11,7 @@ def test_tokenize():
 
 
 # Test BM25 ranking
-@patch("bm25_search.get_publications")
+@patch("retrieval.bm25_search.get_publications")
 def test_search_bm25(mock_get):
     mock_get.return_value = [
         SimpleNamespace(
@@ -39,7 +39,7 @@ def test_search_bm25(mock_get):
 
 
 # Test empty database
-@patch("bm25_search.get_publications")
+@patch("retrieval.bm25_search.get_publications")
 def test_empty_publications(mock_get):
     mock_get.return_value = []
 

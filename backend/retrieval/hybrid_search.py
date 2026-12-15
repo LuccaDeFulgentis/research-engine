@@ -1,5 +1,5 @@
-from retrieval import search_semantic
-from bm25_search import search_bm25, build_bm25_index
+from retrieval.semantic_search import search_semantic
+from retrieval.bm25_search import search_bm25, build_bm25_index
 
 
 # Combine rankings using reciprocal rank fusion

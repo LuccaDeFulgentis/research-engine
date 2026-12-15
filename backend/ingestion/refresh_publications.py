@@ -1,5 +1,5 @@
-from repository import get_publications, save_publications
-from pubmed import fetch_papers, normalize_papers
+from db.repository import get_publications, save_publications
+from ingestion.pubmed import fetch_papers, normalize_papers
 
 def refresh_publications():
     papers = get_publications()

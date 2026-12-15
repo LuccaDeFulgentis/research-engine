@@ -1,6 +1,6 @@
 from sqlalchemy.dialects.postgresql import insert
-from database import SessionLocal
-from models import Publication
+from db.database import SessionLocal
+from db.models import Publication
 from sqlalchemy import select
 
 # Save or update publications

@@ -1,10 +1,10 @@
 import json
 import argparse
 from time import perf_counter
-from retrieval import search_semantic
-from bm25_search import search_bm25, build_bm25_index
-from hybrid_search import search_hybrid
-from reranker import search_reranked
+from retrieval.semantic_search import search_semantic
+from retrieval.bm25_search import search_bm25, build_bm25_index
+from retrieval.hybrid_search import search_hybrid
+from retrieval.reranker import search_reranked
 
 
 # Evaluate retrieval across test queries

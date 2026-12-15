@@ -1,5 +1,5 @@
-from embeddings import generate_embedding
-from repository import semantic_search
+from retrieval.embeddings import generate_embedding
+from db.repository import semantic_search
 
 
 def search_semantic(query: str, limit: int = 10):
