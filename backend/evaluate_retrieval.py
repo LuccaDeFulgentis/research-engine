@@ -4,6 +4,7 @@ from time import perf_counter
 from retrieval import search_semantic
 from bm25_search import search_bm25, build_bm25_index
 from hybrid_search import search_hybrid
+from reranker import search_reranked
 
 
 # Evaluate retrieval across test queries
@@ -19,7 +20,7 @@ def evaluate_retrieval(method):
     latencies = []
 
     # Build BM25 index once
-    index = build_bm25_index() if method in ["bm25", "hybrid"] else None
+    index = build_bm25_index() if method != "semantic" else None
 
     print(f"Retrieval method: {method}")
 
@@ -31,8 +32,10 @@ def evaluate_retrieval(method):
             results = search_semantic(query, 5)
         elif method == "bm25":
             results = search_bm25(query, 5, index)
-        else:
+        elif method == "hybrid":
             results = search_hybrid(query, 5, index)
+        else:
+            results = search_reranked(query, 5, index)
 
         latency = perf_counter() - start
 
@@ -94,7 +97,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--method",
-        choices=["semantic", "bm25", "hybrid"],
+        choices=["semantic", "bm25", "hybrid", "reranked"],
         default="semantic"
     )
     args = parser.parse_args()
