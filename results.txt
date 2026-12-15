@@ -1,0 +1,44 @@
+Semantic Search : 
+Precision Average: .4800
+MRR : .7333 
+Latency : 242.8 ms
+
+BM25 Search : 
+Precision Average: .500
+MRR : .7333 
+Latency : 2.5 ms
+
+Hybird Search : 
+Precision Average: .5200
+MRR : .8333 
+Latency : 16.8 ms
+
+Cross-Encoder 
+Precision Average: .6400
+MRR : .8500
+Latency : 767.9 ms
+
+
+Baseline Results
+NDCG: {'NDCG@5': 0.33571, 'NDCG@10': 0.29748, 'NDCG@100': 0.23274}
+MAP: {'MAP@5': 0.07475, 'MAP@10': 0.09155, 'MAP@100': 0.11264}
+Recall: {'Recall@5': 0.09618, 'Recall@10': 0.12833, 'Recall@100': 0.20471}
+Precision: {'P@5': 0.30741, 'P@10': 0.23117, 'P@100': 0.05506}
+
+FineTuned Model nfcorpusV1@ 30k
+NDCG: {'NDCG@5': 0.19693, 'NDCG@10': 0.18676, 'NDCG@100': 0.17924}
+MAP: {'MAP@5': 0.0351, 'MAP@10': 0.04562, 'MAP@100': 0.06778}
+Recall: {'Recall@5': 0.05123, 'Recall@10': 0.08069, 'Recall@100': 0.20471}
+Precision: {'P@5': 0.19259, 'P@10': 0.16111, 'P@100': 0.05506}
+
+FineTuned Model nfcorpusV2@ 30k 1 Epoch
+NDCG: {'NDCG@5': 0.25863, 'NDCG@10': 0.2313, 'NDCG@100': 0.20152}
+MAP: {'MAP@5': 0.05041, 'MAP@10': 0.061, 'MAP@100': 0.08272}
+Recall: {'Recall@5': 0.07173, 'Recall@10': 0.09375, 'Recall@100': 0.20471}
+Precision: {'P@5': 0.24012, 'P@10': 0.18704, 'P@100': 0.05506}
+
+FineTuned Model nfcorpusV3@ 30k Lower Learning Rate
+NDCG: {'NDCG@5': 0.24704, 'NDCG@10': 0.22675, 'NDCG@100': 0.20139}
+MAP: {'MAP@5': 0.0495, 'MAP@10': 0.06236, 'MAP@100': 0.0834}
+Recall: {'Recall@5': 0.06513, 'Recall@10': 0.10303, 'Recall@100': 0.20471}
+Precision: {'P@5': 0.2321, 'P@10': 0.18241, 'P@100': 0.05506}

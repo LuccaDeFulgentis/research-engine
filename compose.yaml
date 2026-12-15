@@ -1,0 +1,29 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: research-db
+    env_file:
+      - ./backend/.env
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    container_name: research-backend
+    env_file:
+      - ./backend/.env
+    environment:
+      POSTGRES_HOST: db
+      OLLAMA_HOST: http://host.docker.internal:11434
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - huggingface_cache:/root/.cache/huggingface
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:
+  huggingface_cache:
