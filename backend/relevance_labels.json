@@ -1,0 +1,72 @@
+{
+    "MRI biomarkers for Alzheimer's disease progression": {
+        "43136875": 1,
+        "43161038": 1,
+        "43177037": 1,
+        "43162427": 0,
+        "43136822": 0
+    },
+    "Deep learning for diabetic retinopathy detection": {
+        "43170281": 1,
+        "43134679": 0,
+        "43145968": 0,
+        "43160913": 1,
+        "43182481": 0
+    },
+    "Breast cancer detection using mammography": {
+        "43149005": 1,
+        "43179079": 0,
+        "43179070": 1,
+        "43147260": 1,
+        "43169465": 0
+    },
+    "Biomarkers for cardiovascular disease prediction": {
+        "43162561": 0,
+        "43175102": 1,
+        "43173498": 1,
+        "43174306": 0,
+        "43158091": 0
+    },
+    "Early lung cancer detection using CT imaging": {
+        "43181972": 1,
+        "43174446": 1,
+        "43173806": 0,
+        "43165528": 1,
+        "43182378": 0
+    },
+    "Longitudinal brain atrophy in Alzheimer's disease": {
+        "43136822": 0,
+        "43136831": 0,
+        "43163067": 1,
+        "43136890": 0,
+        "43177037": 0
+    },
+    "Automated retinal image classification": {
+        "43156649": 1,
+        "43145968": 1,
+        "43174404": 1,
+        "43170281": 1,
+        "43160913": 1
+    },
+    "MRI-based breast cancer diagnosis": {
+        "43167631": 1,
+        "43172771": 0,
+        "43165450": 0,
+        "43154966": 1,
+        "43174342": 0
+    },
+    "Troponin as a cardiovascular biomarker": {
+        "43162561": 0,
+        "43170612": 1,
+        "43177758": 1,
+        "43176363": 1,
+        "43175102": 0
+    },
+    "Pulmonary nodule classification using deep learning": {
+        "43165528": 0,
+        "43174446": 0,
+        "43174559": 0,
+        "43179792": 0,
+        "43174510": 0
+    }
+}
