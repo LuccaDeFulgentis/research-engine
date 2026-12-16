@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "query": "What MRI biomarkers predict Alzheimer's disease progression?",
+    "expected_status": "completed",
+    "category": "alzheimer"
+  },
+  {
+    "id": 2,
+    "query": "How does hippocampal atrophy relate to cognitive decline?",
+    "expected_status": "completed",
+    "category": "alzheimer"
+  },
+  {
+    "id": 3,
+    "query": "How can deep learning detect diabetic retinopathy from retinal images?",
+    "expected_status": "completed",
+    "category": "ophthalmology"
+  },
+  {
+    "id": 4,
+    "query": "What imaging biomarkers are used for breast cancer detection?",
+    "expected_status": "completed",
+    "category": "oncology"
+  },
+  {
+    "id": 5,
+    "query": "What biomarkers predict cardiovascular disease risk?",
+    "expected_status": "completed",
+    "category": "cardiology"
+  },
+  {
+    "id": 6,
+    "query": "How is medical imaging used for early lung cancer diagnosis?",
+    "expected_status": "completed",
+    "category": "oncology"
+  },
+  {
+    "id": 7,
+    "query": "What gene therapies are available for Duchenne muscular dystrophy?",
+    "expected_status": "insufficient_evidence",
+    "category": "out_of_domain"
+  },
+  {
+    "id": 8,
+    "query": "How does quantum entanglement enable quantum teleportation?",
+    "expected_status": "insufficient_evidence",
+    "category": "out_of_domain"
+  }
+]

@@ -4,10 +4,11 @@ from ingestion.pubmed import search_literature
 from db.repository import save_publications
 from sqlalchemy.exc import SQLAlchemyError
 from retrieval.semantic_search import search_semantic
+from api.research import router as research_router
 
 # Initialize API
 app = FastAPI(title="Research Engine API")
-
+app.include_router(research_router)
 
 @app.get("/")
 def root():

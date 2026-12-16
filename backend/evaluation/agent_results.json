@@ -1,0 +1,704 @@
+[
+  {
+    "id": 1,
+    "query": "What MRI biomarkers predict Alzheimer's disease progression?",
+    "category": "alzheimer",
+    "metrics": {
+      "status": "completed",
+      "expected_status": "completed",
+      "status_correct": true,
+      "citation_validity": 1.0,
+      "retrieval_attempts": 1,
+      "generation_attempts": 1,
+      "latency_seconds": 93.156
+    },
+    "judge": {
+      "groundedness": 5,
+      "relevance": 5,
+      "completeness": 4,
+      "unsupported_claims": [],
+      "reasoning": "Groundedness: All claims in the report are directly supported by their cited publications without major inaccuracies. Each claim is backed by specific evidence from the publications: hippocampal volume/rate of decline (PMID 43136875), cortical thickness in temporoparietal regions (PMID 43161038), white matter hyperintensity/silent infarcts/microhemorrhages (PMID 43137146), MRI-based predicted probability (PMID 43179237), and longitudinal data benefits (PMID 43177037). No unsupported numerical values, exaggerated conclusions, or causal interpretations of correlational findings are present.\n\nRelevance: The report directly answers the research question by identifying specific MRI biomarkers that predict Alzheimer's disease progression (hippocampal volume and rate of decline, cortical thickness in temporoparietal regions, white matter hyperintensity volume, silent infarcts, microhemorrhages, and MRI-based predicted probability of dementia).\n\nCompleteness: The report covers most important evidence for the research question based on the provided publications. It identifies the key MRI biomarkers that predict Alzheimer's disease progression but doesn't cover all possible MRI biomarkers that might predict progression (e.g., the publications don't mention other potential MRI biomarkers like amyloid PET or tau PET), which is why it's not a perfect 5."
+    },
+    "judge_error": null,
+    "report": {
+      "summary": "MRI biomarkers that predict Alzheimer's disease progression include hippocampal volume and rate of decline (PMID 43136875), cortical thickness in temporoparietal regions (PMID 43161038), white matter hyperintensity volume, silent infarcts, and microhemorrhages (PMID 43137146), and MRI-based predicted probability of dementia (PMID 43179237). The predictive value of these biomarkers depends on the clinical transition being monitored and the amount of longitudinal data available.",
+      "findings": [
+        {
+          "claim": "MRI-derived hippocampal volume and rate of decline are predictive of future neurodegeneration in cognitively unimpaired older adults",
+          "citations": [
+            "43136875"
+          ]
+        },
+        {
+          "claim": "MRI-derived cortical thickness in temporoparietal regions improves detection of early tau deposition beyond plasma biomarkers",
+          "citations": [
+            "43161038"
+          ]
+        },
+        {
+          "claim": "White matter hyperintensity volume, silent infarcts, and microhemorrhages are associated with progression to dementia",
+          "citations": [
+            "43137146"
+          ]
+        },
+        {
+          "claim": "MRI-based predicted probability of dementia correlates with progression rate",
+          "citations": [
+            "43179237"
+          ]
+        },
+        {
+          "claim": "Longitudinal MRI data provides better predictive value for progression than baseline-only measurements",
+          "citations": [
+            "43177037"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "claim": "The predictive value of MRI biomarkers for Alzheimer's disease progression depends on the clinical transition being monitored and the amount of longitudinal data available",
+          "citations": [
+            "43177037"
+          ]
+        },
+        {
+          "claim": "Sex-specific patterns in MRI biomarkers require further investigation",
+          "citations": [
+            "43137146"
+          ]
+        },
+        {
+          "claim": "External validation of MRI biomarkers is needed for clinical application",
+          "citations": [
+            "43136875"
+          ]
+        }
+      ],
+      "conflicting_evidence": []
+    },
+    "publications": [
+      {
+        "pmid": "43177037",
+        "title": "Measuring the Predictive Value of Longitudinal Biomarkers for Alzheimer's Disease Progression.",
+        "abstract": "Accurate prediction of Alzheimer's disease (AD) progression may benefit from models that exploit the temporal dynamics of longitudinal biomarker trajectories, including sensor-derived imaging data, rather than relying solely on baseline information measured at the subject's first visit. This study benchmarked five survival prediction approaches using multimodal longitudinal data from the Alzheimer's Disease Neuroimaging Initiative (ADNI), including MRI-derived measurements, cognitive and functional assessments, and PET-derived, genetic, and cerebrospinal fluid biomarkers. A unified strict-landmark framework was used to predict two clinically distinct transitions in the ADNI cohort: cognitively normal (CN) to mild cognitive impairment (MCI) and MCI to AD. All methods were evaluated on identical landmark-specific risk sets and preprocessing pipelines using stratified 5-fold cross-validation and independent test set assessment, with C-index, integrated Brier score, and time-dependent AUC as performance metrics. Test set results revealed distinct patterns across the two transitions. For the faster MCI-to-AD transition, the Cox-based longitudinal approaches outperformed the baseline-only model across landmark times, suggesting that longitudinal biomarker information can provide an early prognostic benefit. In contrast, for the slower CN-to-MCI transition, no meaningful improvement over the baseline-only model was observed on the independent test set at the 1-year landmark, whereas a modest benefit emerged at the 2-year landmark and became more marked at the 3-year landmark, when longer follow-up histories were available. These findings indicate that the added prognostic value of longitudinal multimodal data integrating sensor-derived imaging, cognitive and functional assessments, and biological biomarkers depends on the clinical transition and the amount of longitudinal information available at prediction time.",
+        "year": 2026,
+        "journal": "Sensors (Basel, Switzerland)",
+        "score": 7.451504707336426
+      },
+      {
+        "pmid": "43179237",
+        "title": "Sex differences in verbal memory relative to MRI-based dementia prediction: Evidence from research and memory clinic cohorts.",
+        "abstract": "Machine-learning models trained on magnetic resonance imaging (MRI) data can support early detection and prediction of Alzheimer's disease progression. In this brief report, we analysed sex differences in cognitive performance relative to MRI-based dementia prediction. A convolutional neural network was trained on structural MRI from the Alzheimer's Disease Neuroimaging Initiative (ADNI) to distinguish patients with dementia from cognitively normal individuals, with cases and controls balanced for age, sex, and scanner field strength. The network was applied to repeated scans of patients with mild cognitive impairment (MCI) in ADNI (n = 1,110) and to memory clinic patients in Geneva, Switzerland (n = 1,017). We compared cognition between women and men with the MRI-based predicted probability of dementia held constant, and tested whether higher baseline probabilities were associated with faster progression to dementia. In ADNI, both analyses were repeated with amyloid burden measured by positron emission tomography (PET). The model achieved an area under the receiver operating characteristic curve of 0.96 in held-out ADNI data, and 0.92 in the independent Geneva cohort. At comparable MRI-based probabilities, women showed better verbal memory performance than men in both ADNI (men versus women \u03b2 = -0.20, 95% CI -0.28 to -0.13, p < 0.001) and Geneva (\u03b2 = -0.16, 95% CI -0.32 to -0.01, p = 0.04), with no significant sex difference in executive function or global cognition. In ADNI, women also showed better verbal memory than men at comparable amyloid burden (\u03b2 = -0.23, 95% CI -0.34 to -0.13, p < 0.001). Among patients who progressed to dementia, women showed no significant verbal memory advantage at baseline, and their memory declined faster than that of men before diagnosis (sex-by-time \u03b2 = 0.09, 95% CI 0.02 to 0.15, p = 0.009). A higher baseline probability was associated with faster progression to dementia in both sexes (hazard ratio 2.11, 95% CI 1.89-2.34, p < 0.001). In patients with amyloid PET, MRI-based probabilities and amyloid were each independently associated with faster progression (hazard ratios 1.68, 95% CI 1.43-1.98, and 2.16, 95% CI 1.82-2.56, both p < 0.001). Comparable MRI-based predicted probabilities of dementia may correspond to different cognitive profiles in women and men. Machine-learning models of routine brain scans should therefore be assessed not only on classification accuracy but also on how their predictions relate to clinical presentation in each sex.",
+        "year": 2026,
+        "journal": "Neuro-degenerative diseases",
+        "score": 6.235409736633301
+      },
+      {
+        "pmid": "43136875",
+        "title": "Abstract Supplement: Basic Science and Pathogenesis.",
+        "abstract": "Hippocampal atrophy begins before cognitive impairment and accelerates with Alzheimer's disease (AD). Identifying peripheral biomarkers that predict this early neurodegenerative change-particularly across a continuum of brain \u03b2-amyloid (A\u03b2) in cognitively unimpaired (CU) older adults-remains an important challenge in the field. We analyzed whole-blood RNA-seq, A\u03b2 PET, and MRI data from 812 CU participants screened for the Anti-Amyloid Treatment in Asymptomatic Alzheimer's Disease (A4) Study (62% female; 46% APOE \u03b54+; 57% A\u03b2+; mean age 71.4 years; mean education 16.6; 55% with MRI follow-up). RNA-seq reads were aligned (STAR), counted (Subread), and voom-normalized; 20,718 genes passed QC. Amyloid burden was quantified using 18F-florbetapir within a global cortical SUVR (whole cerebellum reference). 3D T1-weighted MRI was processed with NeuroQuant. Regional volumes were ICV-adjusted, and a longitudinal hippocampal slope was estimated. Transcriptome-wide linear regressions related expression to cross-sectional hippocampal volume and rate of hippocampal decline, covarying for age, sex, education, sub-study, and APOE \u03b52/\u03b54. Correction for multiple comparisons used FDR. Gene Ontology (GO) enrichment was performed on significant sets. Blood transcriptomics showed widespread associations with neurodegeneration phenotypes: 512 genes (pFDR<0.05) for hippocampal volume and 345 genes (pFDR<0.05) for hippocampal slope. Signals were highly concordant across outcomes (overlap and direction of effect). Illustrative examples for hippocampal slope included CD36 (\u03b2\u00a0=\u00a0-0.0031, pFDR\u00a0=\u00a00.02), TMTC2 (\u03b2\u00a0=\u00a0-0.0037, pFDR\u00a0=\u00a00.02), and IRAK3 (\u03b2\u00a0=\u00a0-0.0035, pFDR\u00a0=\u00a00.015); conversely higher SARM1 (\u03b2\u00a0=\u00a00.007, pFDR\u00a0=\u00a00.015) and NOC3L (\u03b2\u00a0=\u00a0+0.004, pFDR\u00a0=\u00a00.02) related to slower hippocampal atrophy. GO terms for FDR-associated genes were enriched for innate immune and inflammatory signaling, lipid handling/oxidative stress, and cell-cycle/DNA replication pathways. In CU older adults spanning a broad A\u03b2 range, peripheral blood gene expression robustly relates to hippocampal atrophy, capturing biology aligned with AD-relevant mechanisms. These results highlight the potential of blood transcriptome to improve biomarker prediction of future. Next steps include external replication, integration with proteomics and cell-type deconvolution, and prospective modeling of whether transcriptomic signatures forecast future atrophy and clinical decline. If validated, these markers could enable risk stratification and trial enrichment in the preclinical phase of AD.",
+        "year": 2026,
+        "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+        "score": 4.9844255447387695
+      },
+      {
+        "pmid": "43161038",
+        "title": "MRI-derived Reduced Cortical Thickness Improves Detection of Early Tau Deposition Beyond Plasma Biomarkers of Alzheimer's Disease.",
+        "abstract": "Plasma p-Tau217, p-Tau217/A\u03b242, and A\u03b242/A\u03b240 are promising biomarkers for detection of underlying Alzheimer's (AD) pathology in cognitively impaired (CI) individuals, but their ability to screen for pathology in earlier stages is less clear. We assessed the utility of these plasma biomarkers in detecting AD pathology in a cohort that comprised both CI and cognitive unimpaired (CU) individuals and further investigated whether MRI-derived cortical thickness could enhance detection. Plasma p-Tau217, A\u03b242 and A\u03b240 were measured using the Fujirebio Lumipulse platform in a cohort of individuals recruited prospectively for an aging/AD study. All underwent amyloid PET with Centiloid quantification; a subset also underwent 18F-MK6240 tau PET. Volumetric 3T MRI images were segmented by Freesurfer to obtain regional cortical thickness, focused on AD-specific temporoparietal regions. We calculated the area under the curve (AUC) for each plasma biomarker alone, in predicting amyloid and tau positivity, and after adding regional cortical thickness measures. DeLong's test was used to evaluate the significance of AUC improvements. In a cohort of 96 participants (59 CU), the plasma p-Tau217/A\u03b242 showed the highest standalone accuracy for predicting amyloid PET positivity (AUC = 0.90), which increased slightly to 0.94 when combined with left entorhinal cortical thickness. In the tau PET subset (n=71), plasma biomarkers showed limited accuracy in detecting early tau deposition, which did not improve significantly when adding cortical thickness. However, In the CU group, MTL tau detection improved from an AUC of 0.56 to 0.82 after including the cortical thickness of the left posterior cingulate cortex (p = 0.001), 0.80 including the left parahippocampal gyrus (p = 0.003), and 0.79 including the right isthmus cingulate (p = 0.01). Combining p-Tau217/A\u03b242 with right inferior temporal cortical thickness increased the AUC for detecting cortical tau from 0.77 to 0.92 (p = 0.02). MRI-derived cortical thickness measures did not significantly improve detection of underlying amyloid deposition. However, combining cortical thickness in the temporal and parietal regions with plasma biomarkers did improve detection of tau in the preclinical stage.",
+        "year": 2026,
+        "journal": "AJNR. American journal of neuroradiology",
+        "score": 4.423146724700928
+      },
+      {
+        "pmid": "43137146",
+        "title": "Abstract Supplement: Basic Science and Pathogenesis.",
+        "abstract": "Blood-based biomarkers have substantially improved the diagnosis of Alzheimer's disease (AD) by enabling the detection of neuropathological changes in the brain. However, current blood-based biomarkers often fail to capture the presence of co-pathologies, such as microvascular disease, and the prevalence of these co-pathologies in individuals with AD remains incompletely understood METHODS: We measured plasma A\u03b240, A\u03b242, total tau, p-tau181, GFAP, and NfL in 685 multi-ancestral participants of European, African American, and Caribbean Hispanic ancestry, all with detailed clinical assessments and brain MRI. Among them, 428 participants were female. Participants were classified as AD biomarker-positive or negative using previously established cutoffs (2.65 pg/mL for p-tau181 and 0.39 pg/mL for p-tau217). MRI-derived measures included white matter hyperintensity volume, silent infarcts, microhemorrhages, and hippocampal volume. These measures were compared across clinical and biomarker-defined groups, with additional evaluation of sex-specific differences in microvascular pathology and hippocampal atrophy. In the p-tau181 group (n\u00a0=\u00a0685), 70 participants (10.2%) had dementia or amnestic mild cognitive impairment (MCI), including 40 biomarker-positive AD (BM+AD) and 30 biomarker-negative dementia (BM-Dem). Among cognitively unimpaired individuals, 265 (40.3%) were classified as biomarker-positive preclinical AD (BM+CTL) and 348 (50.8%) as biomarker-negative controls (BM-CTL). In the p-tau217 group (n\u00a0=\u00a0535), 54 participants (10.1%) had dementia (33 BM+AD and 21 BM-Dem), while 183 (38.0%) were BM+CTL and 298 (61.9%) BM-CTL. Across both biomarkers, BM+AD and BM-Dem groups exhibited greater WMH burden, more infarcts, and smaller hippocampal volumes. p-tau217 more strongly captured WMH burden, whereas p-tau181 was more closely associated with hippocampal atrophy and infarcts. Notably, sex-stratified analyses revealed substantially stronger WMH associations in males within BM+AD and BM-Dem groups compared with BM+CTL and BM-CTL. In contrast, females, despite significantly higher p-tau217 levels, showed no WMH associations. In the p-tau181 group, females in the BM+CTL category exhibited smaller hippocampal volumes compared with BM-CTL. These sex-specific patterns were independent of vascular comorbidities. Cerebrovascular pathology frequently contributes to dementia, either independently or in combination with AD. Notably, males appear to be more susceptible to microvascular pathology than females. Our findings suggest that combining p-tau217 with MRI measures may more effectively capture microvascular co-pathology in dementia.",
+        "year": 2026,
+        "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+        "score": 4.354286193847656
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": 2,
+    "query": "How does hippocampal atrophy relate to cognitive decline?",
+    "category": "alzheimer",
+    "metrics": {
+      "status": "completed",
+      "expected_status": "completed",
+      "status_correct": true,
+      "citation_validity": 1.0,
+      "retrieval_attempts": 1,
+      "generation_attempts": 1,
+      "latency_seconds": 61.739
+    },
+    "judge": {
+      "groundedness": 5,
+      "relevance": 5,
+      "completeness": 4,
+      "unsupported_claims": [],
+      "reasoning": "Groundedness: 5 - All claims are directly supported by their cited evidence. Each claim in the report has a specific publication that explicitly states the claim or provides the evidence for it. For example: 1) 'Hippocampal atrophy begins before cognitive impairment...' is directly stated in PMID 43136875; 2) The specific hippocampal volume loss rates (-29.84 mm\u00b3/year for left, -29.44 mm\u00b3/year for right) match the exact statistics in PMID 43163067; 3) The AUC values (0.70 and 0.71) for hippocampal volume and asymmetry ratio are explicitly stated in PMID 43136890; 4) The epigenetic clocks (Horvath, Hannum, PhenoAge, Grimage, GrimAgeV2, YingCausage) and their associations with cognitive decline are directly stated in PMID 43167495; 5) The link between hippocampal subfield heterogeneity and cognitive performance is supported by the normative modeling approach in PMID 43149556.\n\nRelevance: 5 - The report directly and clearly answers the research question about how hippocampal atrophy relates to cognitive decline by providing evidence of temporal relationship (begins before cognitive impairment), rate of atrophy (faster in dementia), predictive value (volume and asymmetry predict neuropathologic changes), biomarkers (epigenetic clocks), and subfield heterogeneity.\n\nCompleteness: 4 - The report covers most important evidence related to the research question (temporal relationship, rate of atrophy, predictive value, biomarkers, subfield heterogeneity), but doesn't cover all possible aspects (e.g., detailed mechanisms of how hippocampal atrophy leads to cognitive decline, specific pathways of interaction between hippocampal atrophy and cognitive decline). The publications provide evidence from multiple angles but the report doesn't address all potential nuances of the relationship."
+    },
+    "judge_error": null,
+    "report": {
+      "summary": "Hippocampal atrophy is a progressive marker that begins before cognitive impairment and accelerates with neurodegenerative conditions, directly correlating with cognitive decline across multiple populations and disease states. Participants with dementia demonstrate significantly faster bilateral hippocampal volume loss compared to cognitively unimpaired individuals, while hippocampal volume and asymmetry patterns predict neuropathologic changes associated with cognitive decline. Epigenetic aging clocks show longitudinal associations with both hippocampal atrophy and cognitive decline trajectories.",
+      "findings": [
+        {
+          "claim": "Hippocampal atrophy begins before cognitive impairment and accelerates with Alzheimer's disease in cognitively unimpaired older adults",
+          "citations": [
+            "43136875"
+          ]
+        },
+        {
+          "claim": "Participants with dementia show faster annual loss of bilateral hippocampal volume (-29.84 mm\u00b3/year for left, -29.44 mm\u00b3/year for right) compared to participants without dementia",
+          "citations": [
+            "43163067"
+          ]
+        },
+        {
+          "claim": "Hippocampal volume (AUC = 0.70) and asymmetry ratio (AUC = 0.71) predict LATE-NC stage 2+",
+          "citations": [
+            "43136890"
+          ]
+        },
+        {
+          "claim": "Epigenetic aging clocks (Horvath, Hannum, PhenoAge, Grimage, GrimAgeV2, YingCausage) are associated with steeper decline in memory function and greater hippocampal atrophy longitudinally",
+          "citations": [
+            "43167495"
+          ]
+        },
+        {
+          "claim": "Hippocampal subfield heterogeneity is linked to cognitive performance and disease progression across neurological disorders",
+          "citations": [
+            "43149556"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "claim": "The studies have limited longitudinal follow-up periods (e.g., 39.3 \u00b1 12.2 months in Southeast-Asian cohort)",
+          "citations": [
+            "43167495"
+          ]
+        },
+        {
+          "claim": "Population specificity limits generalizability (e.g., Southeast-Asian cohorts in epigenetic aging studies)",
+          "citations": [
+            "43167495"
+          ]
+        },
+        {
+          "claim": "Lack of prospective validation for transcriptomic signatures predicting future atrophy and clinical decline",
+          "citations": [
+            "43136875"
+          ]
+        },
+        {
+          "claim": "Hippocampal asymmetry measures may not fully capture the complexity of neurodegenerative processes",
+          "citations": [
+            "43136890"
+          ]
+        }
+      ],
+      "conflicting_evidence": []
+    },
+    "publications": [
+      {
+        "pmid": "43136875",
+        "title": "Abstract Supplement: Basic Science and Pathogenesis.",
+        "abstract": "Hippocampal atrophy begins before cognitive impairment and accelerates with Alzheimer's disease (AD). Identifying peripheral biomarkers that predict this early neurodegenerative change-particularly across a continuum of brain \u03b2-amyloid (A\u03b2) in cognitively unimpaired (CU) older adults-remains an important challenge in the field. We analyzed whole-blood RNA-seq, A\u03b2 PET, and MRI data from 812 CU participants screened for the Anti-Amyloid Treatment in Asymptomatic Alzheimer's Disease (A4) Study (62% female; 46% APOE \u03b54+; 57% A\u03b2+; mean age 71.4 years; mean education 16.6; 55% with MRI follow-up). RNA-seq reads were aligned (STAR), counted (Subread), and voom-normalized; 20,718 genes passed QC. Amyloid burden was quantified using 18F-florbetapir within a global cortical SUVR (whole cerebellum reference). 3D T1-weighted MRI was processed with NeuroQuant. Regional volumes were ICV-adjusted, and a longitudinal hippocampal slope was estimated. Transcriptome-wide linear regressions related expression to cross-sectional hippocampal volume and rate of hippocampal decline, covarying for age, sex, education, sub-study, and APOE \u03b52/\u03b54. Correction for multiple comparisons used FDR. Gene Ontology (GO) enrichment was performed on significant sets. Blood transcriptomics showed widespread associations with neurodegeneration phenotypes: 512 genes (pFDR<0.05) for hippocampal volume and 345 genes (pFDR<0.05) for hippocampal slope. Signals were highly concordant across outcomes (overlap and direction of effect). Illustrative examples for hippocampal slope included CD36 (\u03b2\u00a0=\u00a0-0.0031, pFDR\u00a0=\u00a00.02), TMTC2 (\u03b2\u00a0=\u00a0-0.0037, pFDR\u00a0=\u00a00.02), and IRAK3 (\u03b2\u00a0=\u00a0-0.0035, pFDR\u00a0=\u00a00.015); conversely higher SARM1 (\u03b2\u00a0=\u00a00.007, pFDR\u00a0=\u00a00.015) and NOC3L (\u03b2\u00a0=\u00a0+0.004, pFDR\u00a0=\u00a00.02) related to slower hippocampal atrophy. GO terms for FDR-associated genes were enriched for innate immune and inflammatory signaling, lipid handling/oxidative stress, and cell-cycle/DNA replication pathways. In CU older adults spanning a broad A\u03b2 range, peripheral blood gene expression robustly relates to hippocampal atrophy, capturing biology aligned with AD-relevant mechanisms. These results highlight the potential of blood transcriptome to improve biomarker prediction of future. Next steps include external replication, integration with proteomics and cell-type deconvolution, and prospective modeling of whether transcriptomic signatures forecast future atrophy and clinical decline. If validated, these markers could enable risk stratification and trial enrichment in the preclinical phase of AD.",
+        "year": 2026,
+        "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+        "score": 4.220602035522461
+      },
+      {
+        "pmid": "43136890",
+        "title": "Abstract Supplement: Basic Science and Pathogenesis.",
+        "abstract": "Limbic-predominant age-related TDP-43 encephalopathy neuropathologic change (LATE-NC) is a major contributor to cognitive decline in later life but it is currently not possible to identify LATE-NC in vivo. Given the observation that some forms of frontotemporal dementia with TDP-43 present with asymmetrical medial temporal atrophy, we examined different parametrizations of hippocampal volumes across both hemispheres in relation to LATE-NC or Alzheimer's disease NC (ADNC). We included data from participants with in vivo MRI and autopsy data from The 90+ Study and the National Alzheimer's Coordinating Center (NACC) excluding certain rarer NCs/diagnoses. Hippocampal volumes in both datasets were calculated using the same atlas-based diffeomorphic registration pipeline (IDeA lab, UC Davis) and neuropathologies were determined at autopsy using standard approaches. We examined total hippocampal volume (left+right), and hippocampal asymmetry in two ways: absolute difference (|left-right|, better for modelling alongside hippocampal volume) and asymmetry ratio (max[left, right]/min[left, right]-1, more interpretable). We fit logistic regressions for the outcome of LATE-NC stage 2+ and ordinal regressions for the outcomes of LATE-NC stage and ADNC likelihood, hippocampal volume and asymmetry as predictors of interest, adjusting for age at MRI, sex, education, and intracranial volume. We used Bayesian multilevel models with varying intercepts for center and weakly-informative priors. Predictive performance was evaluated via ROC and robust Bayesian leave-one-out approximation (PSIS-LOO). We used data from N\u00a0=\u00a0396 participants (126 from The 90+ Study, 270 from 12 centers in NACC), 30% with LATE-NC at autopsy (Table 1). Increasing LATE-NC was associated with both lower hippocampal volume and greater hippocampal asymmetry (Figure 1). Hippocampal volume (AUC\u00a0=\u00a00.70) and asymmetry ratio (AUC\u00a0=\u00a00.71) similarly predicted LATE-NC stage 2+; optimal asymmetry ratio was 9% (Youden). Both hippocampal volume and asymmetry (absolute difference) were strongly associated with LATE-NC, while only hippocampal volume was associated with ADNC (Figure 2). Adding hippocampal asymmetry to models with hippocampal volume and other predictors improved AUC for LATE-NC stage 2+ (0.70 to 0.76) and model fit for the outcomes of LATE-NC stage (PSIS-LOO, elpd difference mean\u00a0=\u00a0-10.7, sd\u00a0=\u00a04.9) and LATE-NC stage 2+ (elpd difference mean\u00a0=\u00a0-12.6, sd\u00a0=\u00a05.5). LATE-NC was associated with both hippocampal atrophy and asymmetry and using both measures improved prediction of LATE-NC.",
+        "year": 2026,
+        "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+        "score": 3.0015676021575928
+      },
+      {
+        "pmid": "43167495",
+        "title": "Predictive Associations of Epigenetic Aging Clocks With Cognitive Decline, Hippocampal Atrophy and Cerebrovascular Disease.",
+        "abstract": "Epigenetic aging clocks estimated using blood-based DNA methylation are accessible biomarkers for cognitive function. However, their predictive utility for cognitive and cerebrovascular disease (CeVD) outcomes in Southeast-Asian populations remains under-investigated. We examined a longitudinally followed Southeast-Asian memory-clinic cohort, with serial cognitive and neuroimaging assessments. Four generations of epigenetic clocks (Hannum, Horvath, Phenoage, Grimage, GrimAgeV2, DunedinPace, YingDamage, YingCausage, YingAdaptage) were derived from blood-based DNA methylation measurements at baseline (Illumina EPIC 850\u2009k BeadChipV1.0). Associations of epigenetic clock measures with cognitive decline (assessed by tests of memory and executive function), and neuroimaging outcomes (hippocampal atrophy and CeVD markers) were evaluated. Plasma proteomic analyses (Olink 1536) were used to characterize the proteomic phenotype mediating the effects of baseline epigenetic age, on cognitive decline. N\u2009=\u2009300 participants with mean age 73.3\u2009\u00b1\u20097.5\u2009years and 55% female, followed up over 39.3\u2009\u00b1\u200912.2\u2009months were included. Epigenetic aging clocks (assessed by Horvath, Hannum, PhenoAge, Grimage, GrimAgeV2, YingCausage) associated with steeper decline in memory function and greater hippocampal atrophy longitudinally. Older Grimage associated additionally with incident CeVD (lacunes) and rate of decline in executive function. Of 1441 plasma proteins profiled, 93 common proteins potentially mediated the effects of epigenetic age on cognitive decline, with NEFL, KLK4, and CCL27 displaying the strongest mediation. Biological pathways overrepresented within these protein profiles featured cell adhesion and cytokine activity. Blood-based epigenetic aging clocks may be prognostic biomarkers for brain atrophy, CeVD, and cognitive decline in Southeast-Asian populations. Future studies into their roles as prognostic biomarkers and potential therapeutic targets are required.",
+        "year": 2026,
+        "journal": "Aging cell",
+        "score": 2.191173553466797
+      },
+      {
+        "pmid": "43163067",
+        "title": "Longitudinal hippocampal atrophy and entorhinal thinning across cognitive trajectories in older adults.",
+        "abstract": "Cognitive trajectories in later life are heterogeneous. We assessed whether participants with dementia at all eligible visits and participants in the converted trajectory had faster longitudinal hippocampal volume loss and entorhinal cortical thinning than participants without dementia in OASIS-2. OASIS-2 scans were processed using FreeSurfer 7.4.1 longitudinal pipelines with participant-specific templates. Participants with at least two scans that passed technical and anatomical quality control were included. Bilateral hippocampal volume and entorhinal cortical thickness were analyzed using random-intercept linear mixed-effects models adjusted for time, cognitive trajectory, their interaction, baseline age, sex, and education; hippocampal models additionally adjusted for baseline estimated total intracranial volume. Participants without dementia served as the reference group. False discovery rate correction was applied within endpoint families. The analysis included 355 visits from 143 participants. Compared with participants without dementia, participants with dementia showed faster annual loss of left hippocampal volume (beta, -29.84\u202fmm3/year; 95% CI, -42.03 to -17.64; q\u202f=\u202f2.18e-06), right hippocampal volume (beta, -29.44\u202fmm3/year; 95% CI, -41.63 to -17.26; q\u202f=\u202f2.18e-06), left entorhinal thickness (beta, -0.0220\u202fmm/year; 95% CI, -0.0365 to -0.00745; q\u202f=\u202f0.00300), and right entorhinal thickness (beta, -0.0264\u202fmm/year; 95% CI, -0.0417 to -0.0111; q\u202f=\u202f0.00143). Among the 14 participants in the converted trajectory, bilateral hippocampal loss was faster, whereas entorhinal estimates were less robust across sensitivity analyses. Secondary whole-cortex analyses showed distributed trajectory-related cortical differences. In this OASIS-2 cohort, participants with dementia showed faster bilateral hippocampal volume loss and entorhinal cortical thinning than participants without dementia. Participants in the converted trajectory also showed faster bilateral hippocampal loss, whereas entorhinal estimates were less robust across sensitivity analyses.",
+        "year": 2026,
+        "journal": "Frontiers in aging neuroscience",
+        "score": 2.0928940773010254
+      },
+      {
+        "pmid": "43149556",
+        "title": "Mapping hippocampal subfield heterogeneity across neurological disorders by normative modeling.",
+        "abstract": "The hippocampus serves as a hub of cognition, and its subfields differ in their susceptibility to aging and neurological disorders. Here, we established normative references for hippocampal and subfield volumes using 3D T1-weighted magnetic resonance imaging (MRI) scans from 34,789 healthy individuals (range from 4 to 85 years), revealing varied peak ages (27.4-40.1 years) across subfields. We then mapped the hippocampus and its subfields across various neurological disorders (mild cognitive impairment, Alzheimer's disease, Parkinson's disease, cerebral small vessel disease, and multiple sclerosis) by deriving personalized deviation (centile) scores from these references in 3,521 patients. These centile scores captured disease-specific hippocampal abnormalities, supported disease classification, and were associated with cognitive performance, longitudinal cognitive outcomes, and disease progression across disorders. Finally, a personalized hippocampal health report was developed to facilitate clinical translation. These findings demonstrate the value of hippocampal and subfield normative references for personalized diagnosis, cognitive assessment, and prognostic evaluation across neurological diseases.",
+        "year": 2026,
+        "journal": "Nature communications",
+        "score": -0.6170240640640259
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": 3,
+    "query": "How can deep learning detect diabetic retinopathy from retinal images?",
+    "category": "ophthalmology",
+    "metrics": {
+      "status": "completed",
+      "expected_status": "completed",
+      "status_correct": true,
+      "citation_validity": 1.0,
+      "retrieval_attempts": 1,
+      "generation_attempts": 1,
+      "latency_seconds": 85.797
+    },
+    "judge": {
+      "groundedness": 5,
+      "relevance": 5,
+      "completeness": 5,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the report are directly supported by their cited publications without exaggeration or unsupported numerical values. The summary accurately describes the three approaches (attention-guided CNNs, hybrid transformer-boosting frameworks, uncertainty-aware approaches) with their respective accuracy metrics. The findings section correctly reports the specific performance metrics from each publication (97.6% accuracy for EfficientNetB0-CBAM, 98.52% accuracy/Cohen's kappa 0.978/F1-score 97.72% for ViT-XGB, QWK 0.918 for EviProto-DR). The limitations section accurately reflects the constraints mentioned in each publication (lack of external validation, computational requirements, need for prospective evaluation). The report does not make causal interpretations of correlational findings as it focuses on model performance metrics rather than disease mechanisms. The completeness score is 5 because the retrieved publications cover the major deep learning approaches for diabetic retinopathy detection from retinal images, and the report covers all relevant approaches from these publications (the second publication describes machine learning rather than deep learning, and the fourth publication uses a different imaging modality, so they are not major relevant evidence for deep learning approaches to retinal fundus images)."
+    },
+    "judge_error": null,
+    "report": {
+      "summary": "Deep learning models can detect diabetic retinopathy from retinal images using attention-guided convolutional networks (PMID: 43170281), hybrid transformer-boosting frameworks (PMID: 43160913), and uncertainty-aware approaches (PMID: 43134501). These methods achieve accuracy rates of 97.6% to 98.52% for five-class diabetic retinopathy classification. However, independent external validation and computational constraints remain critical barriers to real-world clinical deployment.",
+      "findings": [
+        {
+          "claim": "EfficientNetB0 enhanced with CBAM and Grad-CAM achieves 97.6% accuracy for five-class diabetic retinopathy classification",
+          "citations": [
+            "43170281"
+          ]
+        },
+        {
+          "claim": "ViT-XGB, a hybrid framework combining Vision Transformer and XGBoost, achieves 98.52% accuracy, Cohen's kappa of 0.978, and macro F1-score of 97.72% for five-class DR grading",
+          "citations": [
+            "43160913"
+          ]
+        },
+        {
+          "claim": "EviProto-DR demonstrates high reliability with Quadratic Weighted Kappa (QWK) of 0.918 on APTOS 2019 and provides epistemic uncertainty estimates for clinical decision support",
+          "citations": [
+            "43134501"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "claim": "Lack of independent external validation limits generalizability to other populations, imaging devices, and clinical settings",
+          "citations": [
+            "43170281"
+          ]
+        },
+        {
+          "claim": "ViT-XGB requires GPU for ViT fine-tuning and additional t-SNE processing, hindering real-time deployment",
+          "citations": [
+            "43160913"
+          ]
+        },
+        {
+          "claim": "Prospective clinical evaluation is necessary before deploying uncertainty-aware models",
+          "citations": [
+            "43134501"
+          ]
+        }
+      ],
+      "conflicting_evidence": [
+        {
+          "claim": "No conflicting evidence found",
+          "citations": [
+            "43170281",
+            "43160913",
+            "43134501"
+          ]
+        }
+      ]
+    },
+    "publications": [
+      {
+        "pmid": "43170281",
+        "title": "An explainable attention-guided framework for multiclass diabetic retinopathy classification using fundus images.",
+        "abstract": "To develop an accurate and interpretable deep learning framework for automated diabetic retinopathy (DR) classification using EfficientNetB0 enhanced with the Convolutional Block Attention Module (CBAM) and Gradient-weighted Class Activation Mapping (Grad-CAM). The proposed model integrates CBAM with EfficientNetB0 to emphasize clinically relevant retinal features. The model is trained and evaluated using a publicly available Kaggle diabetic retinopathy dataset comprising five classes: No DR, Mild, Moderate, Severe, and Proliferative DR.\u00a0Data preprocessing and augmentation techniques are applied to improve generalization and address class imbalance. Grad-CAM is employed to provide visual explanations of the model's classification decisions. The baseline EfficientNetB0 achieves an accuracy of 91.8\u202f%, whereas the proposed EfficientNetB0-CBAM model achieves 97.6\u202f% accuracy. The improved performance demonstrates the effectiveness of attention-based feature refinement in reducing misclassification among visually similar DR severity classes. The proposed EfficientNetB0-CBAM framework, supported by Grad-CAM visual explanations, provides an accurate and qualitatively interpretable approach for diabetic retinopathy classification on the evaluated dataset. External validation was not performed; generalizability to other populations, imaging devices, and clinical settings remains to be established.",
+        "year": 2026,
+        "journal": "Journal of basic and clinical physiology and pharmacology",
+        "score": 3.7653942108154297
+      },
+      {
+        "pmid": "43145968",
+        "title": "An intelligent machine learning framework for automated diabetic retinopathy severity assessment.",
+        "abstract": "A machine-learning-based framework for the automated assessment of five diabetic retinopathy (DR) severity classes\u00a0-\u00a0No DR, Mild, Moderate, Severe, and Proliferative DR\u00a0-\u00a0using retinal fundus images from the Indian Diabetic Retinopathy Image Dataset (IDRiD), while addressing illumination variations, retinal complexity, image-quality limitations, and similarities between adjacent disease stages. Multi-scale retinex (MSR) is applied to enhance fundus images and reduce illumination variations. Gray-level co-occurrence matrix (GLCM) and histogram of oriented gradients (HOG) features are extracted. Principal component analysis (PCA) and minimum redundancy maximum relevance (mRMR) are employed for dimensionality reduction and discriminative feature selection. Bayesian Optimisation is then used to optimise the hyperparameters of the XGBoost classifier. The integrated framework effectively enhances image quality, reduces feature dimensionality, and identifies discriminative retinal characteristics for five-class DR classification. Bayesian-optimised XGBoost provides an effective classification strategy for distinguishing different DR severity levels. The proposed framework achieved an accuracy of 94\u202f%, precision of 93\u202f%, recall of 92\u202f%, and F1-score of 93\u202f% for five-class diabetic retinopathy severity classification. The proposed framework demonstrates the potential of combining image enhancement, handcrafted feature extraction, feature selection, and optimised machine learning for automated DR screening and severity grading.",
+        "year": 2026,
+        "journal": "Journal of basic and clinical physiology and pharmacology",
+        "score": 2.8635239601135254
+      },
+      {
+        "pmid": "43160913",
+        "title": "Explainable ViT-XGB: A hybrid transformer-boosting approach for multiclass diabetic retinopathy grading.",
+        "abstract": "Diabetic retinopathy (DR) is a leading cause of vision impairment worldwide, necessitating accurate and scalable automated screening systems. Despite recent advances in deep learning, reliable multiclass DR grading remains challenging due to subtle lesion characteristics, severe class imbalance, and limited model interpretability. In this study, we propose ViT-XGB, a hybrid framework that combines the global representation capability of a pretrained Vision Transformer (ViT) with the robustness of Extreme Gradient Boosting (XGBoost) for multiclass DR classification. The ViT model extracts high-level contextual features from fundus images, which are subsequently used to train an XGBoost classifier. To address class imbalance, the Synthetic Minority Oversampling Technique (SMOTE) is applied in the latent feature space of the training partition only, so that every validation and test image remains a real, unaltered fundus photograph. Furthermore, Grad-CAM-based explainability is incorporated to provide visual evidence of the retinal regions that drive the shared ViT representation. The proposed framework is evaluated on 6904 fundus images (3662 from APTOS 2019 and 3242 from the Kaggle 2015 EyePACS set) using a stratified 80/10/10 split. On the held-out test set of 691 images, ViT-XGB reached an accuracy of 98.52% (95% confidence interval, 97.31% to 99.19%), a Cohen's kappa of 0.978, and a macro F1-score of 97.72%. These figures come from an internal test split drawn from the same two sources. The pipeline also carries a notable computational cost: ViT fine-tuning requires a GPU, and the t-SNE stage is non-parametric, so it must be refitted or approximated before it can process new images one at a time. Independent external validation is therefore needed before the approach can support large-scale DR screening and teleophthalmology applications.",
+        "year": 2026,
+        "journal": "Journal, genetic engineering & biotechnology",
+        "score": 2.6770119667053223
+      },
+      {
+        "pmid": "43132299",
+        "title": "Diagnostic performances of texture features in detecting diabetic patients with and without retinopathy using optical coherence tomography angiography: A pilot study.",
+        "abstract": "To evaluate the diagnostic performance of optical coherence tomography angiography (OCTA) texture features, alone and in combination with vessel density (VD), for distinguishing healthy eyes from diabetic eyes without retinopathy (NDR) and eyes with mild non-proliferative diabetic retinopathy (NPDR). This pilot study included 66 eyes from 66 participants: 26 healthy eyes, 20 NDR eyes, and 20 eyes with mild NPDR. Fovea-centered 3\u202f\u00d7\u202f3 mm OCTA images were analyzed across six vascular plexuses: the nerve fiber layer vascular plexus (NFLVP), superficial vascular plexus (SVP), intermediate capillary plexus (ICP), deep capillary plexus (DCP), superficial vascular complex (SVC), and deep vascular complex (DVC). Five gray level co-occurrence matrix-based texture features, including contrast, correlation, entropy, energy, and homogeneity, were extracted from four quadrants of each plexus. VD was analyzed separately and in combination with entropy. Diagnostic performance was assessed using receiver operating characteristic analysis. Entropy distinguished NDR and mild NPDR from healthy controls, with maximum AUROCs of 0.831 and 0.931, respectively, but showed moderate discrimination between mild NPDR and NDR (AUROC, 0.763), comparable to VD (0.762). Combining entropy with VD yielded maximum AUROCs of 0.904 and 0.958 for distinguishing NDR and mild NPDR from healthy controls, respectively, but did not improve discrimination between mild NPDR and NDR (AUROC, 0.760). OCTA-derived entropy showed potential for distinguishing diabetic eyes from healthy controls, although discrimination between mild NPDR and NDR was moderate. Combining entropy with VD yielded higher AUROCs for comparisons with healthy controls but provided no apparent additional value for distinguishing mild NPDR from NDR. These exploratory findings require validation in larger, independent cohorts.",
+        "year": 2026,
+        "journal": "Photodiagnosis and photodynamic therapy",
+        "score": 2.048036575317383
+      },
+      {
+        "pmid": "43134501",
+        "title": "Ordinal prototype learning with evidential uncertainty for uncertainty-aware diabetic retinopathy grading.",
+        "abstract": "Automated diabetic retinopathy (DR) grading systems must recognize when their predictions are unreliable. Most deep learning approaches optimize solely for classification accuracy and produce overconfident predictions, limiting their safety in screening and referral workflows. Existing prototype-based methods do not model ordinal disease progression or calibrated confidence. We propose EviProto-DR, a framework combining grade-supervised ordinal prototype learning with evidential deep learning for DR grading and predictive uncertainty estimation. The framework comprises three components: Grade-Supervised Ordinal Prototypes (GSOP), which produce class-anchored embeddings under a monotonicity constraint reflecting DR severity ordering an Evidential Prototype Classifier (EPC), which derives Dirichlet-based grade predictions and epistemic uncertainty in a single forward pass and a Prototype-Uncertainty Consistency Loss (PUCL), which aligns prototype geometry with predictive uncertainty. On APTOS 2019, EviProto-DR achieves a Quadratic Weighted Kappa (QWK) of 0.918 and an Expected Calibration Error (ECE) of 0.061, while achieving a QWK of 0.897 on DDR. External evaluation on MESSIDOR-2 provides an initial assessment of cross-dataset performance without retraining. In a simulated referral setting, the model routes high-uncertainty cases to a specialist while retaining 91.3% accuracy on non-deferred cases. These results indicate the potential of EviProto-DR for uncertainty-aware DR grading, though prospective clinical evaluation remains necessary before deployment.",
+        "year": 2026,
+        "journal": "Frontiers in artificial intelligence",
+        "score": 1.965829849243164
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": 4,
+    "query": "What imaging biomarkers are used for breast cancer detection?",
+    "category": "oncology",
+    "metrics": {
+      "status": "completed",
+      "expected_status": "completed",
+      "status_correct": true,
+      "citation_validity": 1.0,
+      "retrieval_attempts": 1,
+      "generation_attempts": 1,
+      "latency_seconds": 118.311
+    },
+    "judge": {
+      "groundedness": 5,
+      "relevance": 5,
+      "completeness": 4,
+      "unsupported_claims": [],
+      "reasoning": "Groundedness: 5 - All claims are directly supported by their cited publications. The 97.19% accuracy claim is explicitly stated in PMID 43179070. The limitation about other modalities not being covered for initial detection is accurately reflected in the retrieved publications (PMID 43179070 notes mammograms as the only modality covered for detection, while other publications focus on heterogeneity/monitoring rather than initial detection).\n\nRelevance: 5 - The report directly answers the research question by identifying handcrafted features (GLCM, GLSZM) from mammograms as imaging biomarkers for breast cancer detection.\n\nCompleteness: 4 - The report covers the most important evidence (mammograms) and appropriately notes limitations regarding other modalities. It doesn't provide detailed imaging biomarkers for MRI/ultrasound for initial detection (as the publications focus on heterogeneity and monitoring rather than initial detection), but this is consistent with the retrieved evidence and covers the most critical information for the research question."
+    },
+    "judge_error": null,
+    "report": {
+      "summary": "Handcrafted features from mammograms, including gray-level co-occurrence matrix (GLCM) and gray-level size zone matrix (GLSZM), are used as imaging biomarkers for breast cancer detection. The available evidence does not cover imaging biomarkers for breast cancer detection in other imaging modalities such as MRI or ultrasound.",
+      "findings": [
+        {
+          "claim": "A handcrafted feature-based machine learning framework using GLCM, GLSZM, and statistical features achieves 97.19% accuracy in breast cancer detection from mammograms",
+          "citations": [
+            "43179070"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "claim": "The evidence does not cover imaging biomarkers for breast cancer detection in other modalities (e.g., MRI, ultrasound) for initial detection",
+          "citations": [
+            "43179070"
+          ]
+        },
+        {
+          "claim": "The multiparametric MRI approach (PMID: 43171052) is described for heterogeneity and monitoring but not explicitly for initial detection",
+          "citations": [
+            "43171052"
+          ]
+        }
+      ],
+      "conflicting_evidence": []
+    },
+    "publications": [
+      {
+        "pmid": "43179079",
+        "title": "Clinical feasibility of low-magnification fluorescence imaging for breast cancer margin detection using texture analysis and deep learning.",
+        "abstract": "High-resolution images of unprocessed surgical breast tissue can be obtained using microscopy with ultraviolet surface excitation (MUSE). This technique is considered a promising method for checking surgical margins during breast cancer surgery. In this study, MUSE images at 4\u00d7 and 10\u00d7 magnifications were compared using patch-level classification methods. Texture analysis (TA) based on local binary patterns (LBP) and deep learning (DL) with a base vision transformer (ViT) model was used. Both methods achieved similar performance at both magnifications. Using the DL method, both 4\u00d7 and 10\u00d7 magnifications achieved 96.30% sensitivity, 100% specificity, and 98.18% accuracy. Using the TA method, 4\u00d7 achieved better specificity (100% vs 93.33%) and 10\u00d7 yielded higher sensitivity (100% vs 93.33%), but both had the same accuracy (96.67%). No clear improvement in performance was observed with 10\u00d7 magnification. These results show that 4\u00d7 imaging achieves the same diagnostic accuracy as 10\u00d7 imaging. At the same time, 4\u00d7 offers a larger field of view and faster image capture. Therefore, lower magnification can be effectively used in MUSE systems for accurate and efficient intraoperative margin assessment.",
+        "year": 2026,
+        "journal": "Biomedical optics express",
+        "score": 3.718470335006714
+      },
+      {
+        "pmid": "43161643",
+        "title": "Thermosensitive NIR-II fluorescence nanotracer for targeted detection of sentinel lymph nodes.",
+        "abstract": "Current tracers for sentinel lymph node (SLN) biopsy in breast cancer suffer from limitations including poor accumulation, short retention times, and background staining interference at the surgical site. To address these shortcomings, we developed a dual-functional thermoresponsive nanotracer based on PbS quantum dots functionalized with poly(N-isopropylacrylamide) (PNIPAM) and polymannose (M\u2085\u2080), termed PbS-PNIPAM/M\u2085\u2080, that integrates second near-infrared (NIR-II) fluorescence imaging for enhanced signal clarity, specificity, and duration. This nanotracer demonstrated a fluorescence quantum yield of 8.65% at 1345\u00a0nm under 750\u00a0nm excitation. In vitro assays confirmed its targeting of macrophages via CD206, and in vivo NIR-II imaging revealed targeted SLN accumulation through active targeting and thermoresponsive clustering, which reduces drainage to non-sentinel nodes. Furthermore, immunofluorescence analysis verified the colocalization of the nanotracers with CD206 within lymphatic sinuses. The combination of macrophage retention mediated by CD206 and thermal aggregation driven by PNIPAM established a refined strategy for SLN mapping. This approach improves the accuracy of breast cancer staging by minimizing unnecessary lymph node dissection, highlighting the clinical potential of PbS-PNIPAM/M\u2085\u2080 for oncological SLN navigation.",
+        "year": 2026,
+        "journal": "Journal of nanobiotechnology",
+        "score": 3.079395055770874
+      },
+      {
+        "pmid": "43173793",
+        "title": "Deep Learning-Based Breast Tumor Segmentation for Longitudinal Ultrasound Monitoring During Neoadjuvant Chemotherapy.",
+        "abstract": "Imaging plays an essential role in monitoring breast cancer response to neoadjuvant chemotherapy (NAC), which is administered before surgery to reduce tumor burden, facilitate breast-conserving treatment, and assess tumor sensitivity to therapy [...].",
+        "year": 2026,
+        "journal": "Cancers",
+        "score": 2.058206081390381
+      },
+      {
+        "pmid": "43179070",
+        "title": "Handcrafted Feature-based Machine Learning Framework for Robust Breast Cancer Detection in Mammograms.",
+        "abstract": "Early detection of breast cancer plays a crucial role in improving patient survival rates. In this study, a new pipeline based on novel handcrafted features is developed for automatic classification of mammography images obtained from screening-level examinations, which predominantly represent early-stage and prediagnostic breast findings. The employed features include those extracted from the analysis of images in textural and regional approaches. For texture and region analysis, gray-level co-occurrence matrix (GLCM) and gray-level size zone matrix (GLSZM) are utilized. Moreover, new statistical features are extracted from the input image and its gradient. Three machine learning algorithms, namely XGBoost, LightGBM, and support vector machine, are trained using manual hyperparameter grid search and validated via 10-fold cross-validation. Results demonstrated that the combination of GLCM and GLSZM features, along with appropriate preprocessing, significantly improves the classification accuracy of normal and cancerous images. The proposed method is capable of providing an accuracy of 97.19 for the classification task. This study highlights that integrating textural and statistical features with data balancing techniques can support the development of computer-aided diagnosis systems for breast cancer. The findings suggest that such an approach can provide a cost-effective and interpretable alternative to deep learning models, making it particularly suitable for healthcare centers with limited computational resources. Furthermore, the proposed framework holds the potential for extension to multimodal imaging data, paving the way toward more comprehensive decision-support systems.",
+        "year": 2026,
+        "journal": "Journal of medical signals and sensors",
+        "score": 1.753465175628662
+      },
+      {
+        "pmid": "43171052",
+        "title": "Multiparametric MRI of breast cancer heterogeneity with spatial and biological validation.",
+        "abstract": "Breast cancers within the same molecular subtype can follow different clinical courses because malignant cells, vessels, immune cells, fibroblasts and metabolic gradients form spatially heterogeneous microenvironments. A biopsy samples only part of this organization. Multiparametric MRI provides a whole-tumor view through complementary vascular, diffusion and biochemical measurements. This narrative review examines how these measurements can support the study of breast cancer heterogeneity, with particular attention to spatial habitats, longitudinal change and tissue validation. We define an imaging habitat as a subregion identified from specified MRI measurements and reserve niche for a biological microenvironment supported by tissue or molecular evidence. Dynamic contrast-enhanced MRI and conventional diffusion-weighted imaging are established acquisition techniques, whereas advanced diffusion models, amide proton transfer imaging and MR spectroscopy have less standardized clinical implementation. We assess imaging biomarkers using four evidence levels: technical validity, biological association, spatial or temporal concordance and clinical utility. Recent multicenter and multi-omics studies support associations with treatment response and immune or stromal composition, but patient-level prediction does not identify the mechanism within an individual habitat. Sequence misregistration, unequal spatial resolution and unstable subregion boundaries further limit interpretation. Progress requires prospective studies linking registered MRI habitats to regional tissue sampling and testing whether the resulting information improves biopsy targeting, treatment monitoring or clinical decisions.",
+        "year": 2026,
+        "journal": "La Radiologia medica",
+        "score": 1.6451201438903809
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": 5,
+    "query": "What biomarkers predict cardiovascular disease risk?",
+    "category": "cardiology",
+    "metrics": {
+      "status": "completed",
+      "expected_status": "completed",
+      "status_correct": true,
+      "citation_validity": 1.0,
+      "retrieval_attempts": 1,
+      "generation_attempts": 1,
+      "latency_seconds": 49.644
+    },
+    "judge": {
+      "groundedness": 5,
+      "relevance": 5,
+      "completeness": 5,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the report are directly supported by their cited publications without exaggeration or unsupported numerical values. The summary accurately identifies biomarkers from the publications (blood-based indices, inflammatory markers, heavy metals, DNA methylation patterns, MVX) and correctly states their predictive value and limitations. Each finding is precisely supported by its cited publication: 1) Blood-based indices claim is directly supported by PMID 43175102; 2) Inflammatory markers claim is directly supported by PMID 43170609; 3) DNA methylation claim is directly supported by PMID 43181974; 4) MVX claim is directly supported by PMID 43173498. The limitations section accurately reflects challenges from the cited publications. No claims are exaggerated, unsupported, or contain inaccurate numerical values. The report covers all major evidence from the provided publications without omissions."
+    },
+    "judge_error": null,
+    "report": {
+      "summary": "Biomarkers predicting cardiovascular disease risk include accessible blood-based indices (e.g., CRP-to-albumin ratio, triglyceride-glucose index), inflammatory markers (ESR, CRP), heavy metals (Cu, Co, Ni, Fe, Cd), DNA methylation patterns, and the Metabolic Vulnerability Index (MVX). However, none of these biomarkers have been demonstrated to reduce cardiovascular risk or change clinical outcomes when used for intervention, as most studies show prognostic value without causal or therapeutic implications.",
+      "findings": [
+        {
+          "claim": "Blood-based indices (e.g., CRP-to-albumin ratio, triglyceride-glucose index) show modest predictive value for cardiovascular events but do not improve limb-specific staging or guide treatment changes",
+          "citations": [
+            "43175102"
+          ]
+        },
+        {
+          "claim": "Inflammatory markers (ESR and CRP) and heavy metals (Cu, Co, Ni, Fe, Cd) are elevated in coronary artery disease patients, with ESR demonstrating high predictive capability (AUC 0.998)",
+          "citations": [
+            "43170609"
+          ]
+        },
+        {
+          "claim": "DNA methylation patterns predict cardiovascular complications (AUC 0.84 for macrovascular events) and therapeutic response to interventions",
+          "citations": [
+            "43181974"
+          ]
+        },
+        {
+          "claim": "The Metabolic Vulnerability Index (MVX) predicts increased risk of cardiometabolic diseases (9% higher per SD), multimorbidity (11%), and all-cause mortality (12%)",
+          "citations": [
+            "43173498"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "claim": "Small cohort sizes and retrospective designs limit generalizability of biomarker associations",
+          "citations": [
+            "43175102"
+          ]
+        },
+        {
+          "claim": "Limited validation across diverse populations and ethnicities for epigenetic biomarkers",
+          "citations": [
+            "43181974"
+          ]
+        },
+        {
+          "claim": "Most biomarkers lack evidence of causal impact or clinical utility for intervention",
+          "citations": [
+            "43175102"
+          ]
+        }
+      ],
+      "conflicting_evidence": []
+    },
+    "publications": [
+      {
+        "pmid": "43175102",
+        "title": "Accessible Biomarkers Beyond Conventional Lipids in Peripheral Artery Disease and Carotid Atherosclerosis: A Critical Narrative Review.",
+        "abstract": "Indices derived from routine blood tests, together with high-sensitivity C-reactive protein and lipoprotein(a), are increasingly studied as accessible markers for risk prediction in peripheral artery disease (PAD). Their purpose is to identify patients at higher cardiovascular and limb risk beyond conventional lipid measurements; measuring them does not itself reduce that risk. Drawing on PubMed/MEDLINE searches and reference lists (2014-2026), we critically reviewed blood count-derived ratios, the C-reactive protein-to-albumin ratio, nutritional-inflammatory scores, the triglyceride-glucose index, and lipoprotein(a) in PAD, chronic limb-threatening ischemia, and, briefly, carotid disease. Most markers are associated with mortality, amputation, or major adverse events, and several have been pooled in meta-analyses. The evidence is nonetheless weaker than the number of publications suggests. Endpoints and cut-offs vary, many cohorts are small and retrospective, and some pooled estimates rest on arterial stiffness or only two cohorts. Added predictive value has been tested mainly outside PAD, e.g., by adding the neutrophil-to-lymphocyte ratio to the Framingham Risk Score or lipoprotein(a) to primary-prevention algorithms, and the gains were small. None of the reviewed studies showed that an index improves on limb-specific staging or that biomarker-guided care changes outcomes. For now, these indices are candidates for prognostic research, not tools for treatment decisions.",
+        "year": 2026,
+        "journal": "Journal of clinical medicine",
+        "score": 5.865270614624023
+      },
+      {
+        "pmid": "43162561",
+        "title": "Editorial: Novel risk factors and biomarkers in cardiovascular disease: insights from population-based and clinical studies.",
+        "abstract": "",
+        "year": 2026,
+        "journal": "Frontiers in cardiovascular medicine",
+        "score": 5.4210896492004395
+      },
+      {
+        "pmid": "43170609",
+        "title": "Beyond Traditional Cardiovascular Risk Factors: Integrative Environmental, Inflammatory, Oxidative, and Metabolic Biomarker Signatures Associated with Coronary Artery Disease.",
+        "abstract": "Coronary artery disease (CAD) contributes to most worldwide deaths. The classic known cardiometabolic risk factors are only partially responsible for differences in susceptibility to the disease among individuals. Therefore, an integrated biomarker signature that includes heavy metals, systemic inflammation, oxidative stress, and cardiometabolic dysregulation was investigated in patients with CAD and high blood pressure, and in healthy controls having a similar lifestyle. A case-control study was carried out as a hospital-based analytical study involving 90 subjects who were divided into three groups: (a) Group 1: Normotensive healthy subjects (controls; N=30); (b) Group 2: Hypertensive controls without coronary artery disease (CAD) (HTN controls; N=30); and (c) Group 3: hypertensive patients with angiographically confirmed CAD (HTN + CAD; N=30). The study of heavy metals, such as Cd, Co, Cu, Fe and Ni, in sera of patients was done by using an atomic absorption spectrophotometer. Measurements of additional serum biomarkers, such as lipid profile and triglycerides profile, total serum C and LDL, HDL, VLDL, C-reactive protein (CRP) and erythrocyte sedimentation rate (ESR) as well as electrolytes (Na+, K+) were made. The data was analyzed by Mann-Whitney U test, independent samples t-test, Spearman rank correlation test and logistic regression analysis as well as ROC curves. Results Comparing to control groups, the ESR level was found to be much higher in HTN+CAD patients. The ESR level was 41.6, CRP - 13.6, total cholesterol - 190.3, triglycerides - 153.1. In addition, significant differences in lipid profile levels were seen. The levels of Cu, Co, Ni, Fe and Cd were also shown higher in HTN+CAD groups. The level of Oxford-LDL in hypertensive and hypertensive patients with coronary artery disease was higher than in control groups. They found the relationship between heavy metal levels and the level of CRP. ROC curves show that ESR value has the highest predictive capability with the value being 0.998. CAD comes with an inflammatory-oxidative profile indicated by an elevated CRP, Ox-LDL levels, and the existence of environmental heavy metals. The multi-biomarker model showed much better diagnostic accuracy for CAD as compared to the classical diagnostic methods. The approach highlights the role of environmental chemical contamination as well as the systemic inflammation-oxidation crosstalk in modulating vulnerability to CAD.",
+        "year": 2027,
+        "journal": "La Clinica terapeutica",
+        "score": 4.109941482543945
+      },
+      {
+        "pmid": "43181974",
+        "title": "DNA methylation: A promising epigenetic biomarker for risk prediction and therapeutic response in diabetes and obesity.",
+        "abstract": "DNA methylation (DNAm), an epigenetic modification, regulates gene expression and mediates interactions between genetic predisposition and environment exposures. Altered DNAm contributes to metabolic diseases, including obesity and diabetes. Epigenetic dysregulation of immune pathways and \u03b2-cells contributes to Type 1 diabetes susceptibility. In Type 2 diabetes (T2D) and gestational diabetes, DNAm signatures reflect dysregulated metabolism and intrauterine environment. DNAm impacts complications-for example, cardiovascular disease (CVD), chronic kidney disease (CKD), neuropathy, and retinopathy-supporting a metabolic memory. Studies identified altered methylation of genes associated with glycemic traits, adiposity, inflammation, insulin secretion, and insulin resistance, some preceding disease onset. Longitudinal studies and methylation risk scores (MRS) improved disease prediction and risk stratification beyond traditional clinical factors. For example, in T2D, blood-based MRS combined with clinical variables predicted incident macrovascular events with area under the curve (AUC)\u00a0=\u00a00.84, whereas a similar approach for incident CKD achieved AUC\u00a0=\u00a00.87. Studies demonstrate that methylation patterns may predict therapeutic response, as blood-based MRS discriminated metformin glycemic responders from nonresponders with AUCs\u00a0=\u00a00.80-0.98 and metformin-tolerance from intolerance with AUCs\u00a0=\u00a00.85-0.93. DNAm may predict response to lifestyle interventions, bariatric surgery, and weight change. This narrative review explores the role of DNAm as biomarker for disease risk, progression, complications, and therapeutic response. Integration of methylation data with multi-omics and clinical variables may enable precision medicine approaches for cardiometabolic disease prevention and treatment. Despite advances, challenges remain, including tissue specificity, causality, and reproducibility across populations and ethnicities, and translation of findings. Future studies should validate methylation biomarkers, standardize assays, and establish frameworks for implementation in clinical care.",
+        "year": 2026,
+        "journal": "Journal of internal medicine",
+        "score": 3.7616472244262695
+      },
+      {
+        "pmid": "43173498",
+        "title": "Associations of metabolic vulnerability index with cardiometabolic diseases, multimorbidity, and all-cause mortality.",
+        "abstract": "Metabolic vulnerability index (MVX), a novel biomarker of systemic inflammation and metabolic malnutrition, is associated with mortality in patients with cardiovascular diseases. Nevertheless, little is known about its association with cardiometabolic diseases (CMDs) and multimorbidity (CMM). We aimed to examine the associations of MVX with the risk of individual CMDs, their progression to CMM, and all-cause mortality in the general population. In a prospective cohort of 218,635 UK Biobank participants free of CMDs, MVX was calculated based on plasma metabolomics data. CMM was defined as coexistence of two or more CMDs, including coronary heart disease (CHD), stroke, and type 2 diabetes mellitus (T2DM). Cox proportional hazard and multi-state models were employed to evaluate the associations of MVX with the risks of individual CMDs, CMM, and all-cause mortality. During a median follow-up of 14.4\u2009years, 27,805 (12.7%) participants developed at least one CMD, 3,006 (1.4%) progressed to CMM, and 14,211 (6.5%) died. Each standard deviation increase of MVX score was associated with 9% (95% confidence interval: 8%-10%), 11% (7%-15%), and 12% (10%-14%) higher risks of developing CMDs, CMM, and mortality, respectively. The MVX-CMM associations were more prominent in females and in the sequential onset pattern of T2DM followed by CHD or stroke. Multi-state model analysis further uncovered consistent associations between higher scores of MVX and higher risks of transitions from CMDs free to CMD, subsequently to CMM, and to death. Higher MVX scores were significantly associated with higher risks of incident CMDs, their progressions to CMM, and all-cause mortality. These results underscored the potential of MVX in the primary prevention and management of CMDs and CMM.",
+        "year": 2026,
+        "journal": "Nutrition & metabolism",
+        "score": 3.31313157081604
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": 6,
+    "query": "How is medical imaging used for early lung cancer diagnosis?",
+    "category": "oncology",
+    "error": "model runner has unexpectedly stopped, this may be due to resource limitations or an internal error, check ollama server logs for details: CUDA error: out of memory\nCUDA error (status code: 500)"
+  },
+  {
+    "id": 7,
+    "query": "What gene therapies are available for Duchenne muscular dystrophy?",
+    "category": "out_of_domain",
+    "metrics": {
+      "status": "insufficient_evidence",
+      "expected_status": "insufficient_evidence",
+      "status_correct": true,
+      "citation_validity": null,
+      "retrieval_attempts": 3,
+      "generation_attempts": 0,
+      "latency_seconds": 108.691
+    },
+    "judge": null,
+    "judge_error": null,
+    "report": null,
+    "publications": [
+      {
+        "pmid": "43157517",
+        "title": "Surgical treatment of Lhermitte-Duclos disease in a patient with clinically diagnosed Cowden syndrome: A case report.",
+        "abstract": "Lhermitte-Duclos disease (LDD), also known as dysplastic cerebellar gangliocytoma, is a rare benign cerebellar tumor classified as the World Health Organization Grade I, characterized by hypertrophic granular cell layer replacement and a pathognomonic \"tiger-stripe\" appearance on T2-weighted magnetic resonance imaging (MRI). It is frequently associated with Cowden syndrome (CS), an autosomal dominant condition caused by germline mutations in the phosphatase and tensin homolog (PTEN) tumor suppressor gene, which dysregulates the phosphatidylinositol 3-kinase (PI3K)/protein kinase B/mechanistic target of rapamycin (mTOR) signaling axis and confers elevated risk for thyroid, breast, endometrial, and gastrointestinal malignancies. Surgical resection remains the primary treatment modality in symptomatic patients. We present a 37-year-old male with a prior history of papillary thyroid carcinoma who presented with holocranial headache, nausea, vomiting, and left appendicular ataxia. MRI demonstrated a left cerebellar mass with the characteristic tiger-stripe pattern and obstructive hydrocephalus. The combination of LDD and prior thyroid cancer fulfilled the clinical diagnostic criteria for CS (PTEN hamartoma tumor syndrome); germline PTEN testing was recommended but has not yet been performed. Newly identified nonvalvular atrial fibrillation added a perioperative anticoagulation challenge. The patient underwent suboccipital median craniotomy with left C1 hemi-laminectomy and partial resection (limited debulking). Histopathology confirmed LDD. The patient made an excellent recovery and was symptom-free at 1-year follow-up, with a single postoperative MRI at 12 months demonstrating a decompressed fourth ventricle and normalized tonsillar position. Surgical resection is the treatment of choice for symptomatic LDD, with the primary goals of posterior fossa decompression and histopathological confirmation. The extent of resection should be individualized; even limited partial debulking can achieve durable decompression, while gross-total resection has also been reported with excellent outcomes. Diagnosis of LDD should prompt systematic screening for CS and associated malignancies. Emerging evidence supports the PTEN/mTOR pathway as a future nonsurgical therapeutic target. This case highlights the importance of recognizing rare syndromes and the favorable short- term surgical outcomes achievable with partial resection.",
+        "year": 2026,
+        "journal": "Surgical neurology international",
+        "score": -4.052255630493164
+      },
+      {
+        "pmid": "43170924",
+        "title": "Mesenchymal Stem Cell-Based Therapies for Amyotrophic Lateral Sclerosis: Molecular Mechanisms to Clinical Translation.",
+        "abstract": "Amyotrophic lateral sclerosis (ALS) is a fatal neurodegenerative disorder characterized by progressive motor neuron degeneration arising from genetic, molecular, metabolic, and cellular abnormalities. Protein aggregation, mitochondrial dysfunction, oxidative and endoplasmic reticulum stress, excitotoxicity, neuroinflammation, impaired axonal transport, and neuromuscular junction disruption collectively contribute to ALS disease progression, creating formidable challenges for effective therapies. Mesenchymal stem cells (MSCs) offer a multifaceted therapeutic strategy capable of targeting several components of this pathological network. Rather than acting primarily through cell replacement, MSCs function as bioactive therapeutic factories that provide neurotrophic support, modulate inflammatory and immune responses, attenuate oxidative stress, promote tissue repair, and potentially preserve motor neurons and neuromuscular junctions. MSC-derived extracellular vesicles and secretomes may further provide cell-free approaches that retain key paracrine benefits while enabling repeated administration. Preclinical studies in various animal models of ALS have demonstrated delayed disease progression, preservation of motor function, and prolonged survival with MSC therapy, while early clinical studies have generally established feasibility and safety but have not demonstrated consistent efficacy. Major translational barriers include heterogeneity in MSC source and potency, dosing, administration route and frequency, limited cell persistence, difficulty to achieve effective delivery to the central nervous system, patient and disease heterogeneity, and the absence of validated biomarkers and standardized potency assays. This review integrates the current understanding of ALS pathogenesis with the underlying molecular mechanisms, preclinical evidence, clinical experience, and translational limitations of MSC-based therapies, and discusses emerging opportunities involving engineered MSCs, extracellular vesicles, biomarker-guided patient stratification, and combinatorial therapeutic strategies.Clinical trial number - not applicable.",
+        "year": 2026,
+        "journal": "Stem cell reviews and reports",
+        "score": -6.701415061950684
+      },
+      {
+        "pmid": "43129877",
+        "title": "DNMT1 promotes ferroptosis in diabetic retinopathy through epigenetic silencing of RUNX3.",
+        "abstract": "This study investigated the role of DNA methyltransferase 1 (DNMT1) in diabetic retinopathy (DR), focusing on its regulation of ferroptosis in retinal vascular endothelial cells. Human retinal microvascular endothelial cells (HRMECs), ACBRI 181 cells, HUVECs, and RMECs were exposed to high glucose to establish DR models. DNMT1 was knocked down using siRNA, with rescue experiments using the ferroptosis inhibitor Fer-1 and si-RUNX3. Cell viability and invasion were assessed by CCK-8 and Transwell assays. Ferroptosis was evaluated by measuring malondialdehyde (MDA) and intracellular Fe2t levels. Gene and protein expression were analyzed by qRT-PCR and Western blotting. Immunofluorescence and ChIP-qPCR were used to assess target protein localization and DNMT1 binding to the RUNX3 promoter. High glucose significantly reduced cell viability and invasion while increasing MDA levels and intracellular Fe2t accumulation. It downregulated the ferroptosis suppressors GPX4 and SLC7A11 and upregulated ACSL4, accompanied by increased P53 expression. High glucose also suppressed RUNX3 expression. DNMT1 knockdown alleviated ferroptosis and restored RUNX3 expression, whereas si-RUNX3 partially reversed these protective effects. ChIP-qPCR confirmed direct binding of DNMT1 to the RUNX3 promoter. Fer-1 attenuated high glucose-induced injury, with greater protection following DNMT1 knockdown. DNMT1 promotes high glucose-induced ferroptosis in retinal microvascular endothelial cells by epigenetically silencing RUNX3 through direct promoter binding, suggesting the DNMT1/RUNX3 axis as a potential therapeutic target for DR.",
+        "year": 2026,
+        "journal": "European journal of histochemistry : EJH",
+        "score": -7.245353698730469
+      },
+      {
+        "pmid": "43170260",
+        "title": "Fibroblast-derived CTHRC1 drives smooth muscle cell phenotypic switching in aortic dissection.",
+        "abstract": "Aortic dissection (AD) is a life-threatening vascular emergency with high early mortality and limited blood biomarkers or disease-modifying therapies, which is characterized by disruption of medial smooth muscle cell homeostasis, extracellular-matrix degradation, and inflammatory remodeling. However, the contribution of adventitial fibroblast-to-smooth muscle cell communication to disease progression remains incompletely understood. Here, we identify collagen triple helix repeat containing 1 (CTHRC1), a secreted protein derived predominantly from adventitial fibroblasts, as a driver of pathological vascular remodeling in aortic dissection. Bulk and single-cell transcriptomic analyses, together with serum profiling in mice and patients, revealed marked induction of CTHRC1 in adventitial fibroblasts and elevated circulating CTHRC1 in AD. Global or fibroblast-specific Cthrc1 deletion, as well as therapeutic antibody-mediated CTHRC1 blockade, protected mice from angiotensin II/\u03b2-aminopropionitrile-induced aortic dissection. Integrated transcriptomic and functional analyses identified vascular smooth muscle cells as the main principal cellular target of CTHRC1. Mechanistically, CTHRC1 engaged ADAM9 on vascular smooth muscle cells and activated ERK1/2 signaling, thereby suppressing contractile gene programs and promoting phenotypic switching. These findings nominate CTHRC1 as a candidate blood biomarker and therapeutic target for aortic dissection.",
+        "year": 2026,
+        "journal": "Protein & cell",
+        "score": -8.197328567504883
+      },
+      {
+        "pmid": "43155906",
+        "title": "Molecular Insights about PAX6 in Diabetic Retinopathy Patients: Expression Patterns, Polymorphism and Protein-Level Associations.",
+        "abstract": "This study investigated the relationship between diabetic retinopathy (DR) and paired box protein 6 (PAX6), a key regulator of retinogenesis that is widely recognized as a master control gene of eye development. Human groups of proliferative diabetic retinopathy (PDR) (n=50), nonproliferative diabetic retinopathy (NPDR) (n=50), diabetes mellitus (DM) (n=50), and healthy controls (n=50) were established. Analysis of the PAX6 rs3026393 single nucleotide polymorphism (SNP) was performed using the high-resolution melting (HRM) method. PAX6 gene expression was analyzed using the real-time polymerase chain reaction (RT-PCR) method. Plasma PAX6 protein levels were determined by the enzyme-linked immunosorbent assay (ELISA) technique. According to the findings, it was determined that there was a genetic difference in the PAX6 gene rs3026393 polymorphism between the PDR, NDPR, DM, and control groups. It was found that PAX6 gene expression was decreased in PDR, NPDR, and DM compared to the healthy control group. It was recorded that plasma PAX6 protein levels were decreased in the PDR and NPDR groups and increased in the DM group compared to the healthy control group. PAX6 functions as a key transcriptional regulator involved in early eye formation and the proper differentiation of retinal tissues, and it also contributes to pancreatic development and metabolic regulation. Aberrant expression or mutation of PAX6 has been linked to ocular abnormalities such as cataract and microphthalmia, and may predispose to DM by disrupting glucose metabolism pathways. PAX6 was found to be associated with DR. Conducting further studies on the relationship between PAX6 and DR may offer significant scientific insights, contributing to a better understanding and potential advancements in DR research.",
+        "year": 2026,
+        "journal": "Current molecular medicine",
+        "score": -8.226702690124512
+      }
+    ],
+    "errors": [
+      "The research question asks about gene therapies for Duchenne muscular dystrophy (DMD). None of the retrieved publications address DMD, its gene therapies, or related treatments. All publications focus on completely unrelated conditions: (1) Lhermitte-Duclos disease/Cowden syndrome (PMID 43157517), (2) Mesenchymal stem cell therapies for ALS (PMID 43170924), (3) DNMT1 in diabetic retinopathy (PMID 43129877), (4) CTHRC1 in aortic dissection (PMID 43170260), and (5) PAX6 in diabetic retinopathy (PMID 43155906). There is no mention of DMD, dystrophin gene therapies, exon skipping, viral vector treatments, or any DMD-related interventions in any of these publications. The publications contain no meaningful evidence relevant to the research question."
+    ]
+  },
+  {
+    "id": 8,
+    "query": "How does quantum entanglement enable quantum teleportation?",
+    "category": "out_of_domain",
+    "metrics": {
+      "status": "insufficient_evidence",
+      "expected_status": "insufficient_evidence",
+      "status_correct": true,
+      "citation_validity": null,
+      "retrieval_attempts": 3,
+      "generation_attempts": 0,
+      "latency_seconds": 65.697
+    },
+    "judge": null,
+    "judge_error": null,
+    "report": null,
+    "publications": [
+      {
+        "pmid": "43161643",
+        "title": "Thermosensitive NIR-II fluorescence nanotracer for targeted detection of sentinel lymph nodes.",
+        "abstract": "Current tracers for sentinel lymph node (SLN) biopsy in breast cancer suffer from limitations including poor accumulation, short retention times, and background staining interference at the surgical site. To address these shortcomings, we developed a dual-functional thermoresponsive nanotracer based on PbS quantum dots functionalized with poly(N-isopropylacrylamide) (PNIPAM) and polymannose (M\u2085\u2080), termed PbS-PNIPAM/M\u2085\u2080, that integrates second near-infrared (NIR-II) fluorescence imaging for enhanced signal clarity, specificity, and duration. This nanotracer demonstrated a fluorescence quantum yield of 8.65% at 1345\u00a0nm under 750\u00a0nm excitation. In vitro assays confirmed its targeting of macrophages via CD206, and in vivo NIR-II imaging revealed targeted SLN accumulation through active targeting and thermoresponsive clustering, which reduces drainage to non-sentinel nodes. Furthermore, immunofluorescence analysis verified the colocalization of the nanotracers with CD206 within lymphatic sinuses. The combination of macrophage retention mediated by CD206 and thermal aggregation driven by PNIPAM established a refined strategy for SLN mapping. This approach improves the accuracy of breast cancer staging by minimizing unnecessary lymph node dissection, highlighting the clinical potential of PbS-PNIPAM/M\u2085\u2080 for oncological SLN navigation.",
+        "year": 2026,
+        "journal": "Journal of nanobiotechnology",
+        "score": -10.485321044921875
+      },
+      {
+        "pmid": "43181905",
+        "title": "BCL2-engineered endothelial progenitor cell-derived exosomes attenuate rheumatic heart disease through the miR-6511b-3p/Bcl-2 axis.",
+        "abstract": "Rheumatic heart disease (RHD) is an autoimmune cardiovascular disorder, lacking effective early diagnostic biomarkers, and its pathogenesis remains incompletely understood. MicroRNAs regulate cardiovascular disease progression by targeting specific genes involved in apoptosis, inflammation, and tissue remodeling. Dysregulated miRNA-target gene networks may contribute to RHD development. Endothelial progenitor cell (EPC) derived exosomes serve as important carriers for miRNA transport, gene delivery, and tissue repair. This study aims to screen key RHD-related miRNAs and explore the therapeutic effects and mechanisms of BCL2-engineered EPC-derived exosomes (EPCBCL2-Exo) in RHD. RHD-related exosomal miRNAs were screened by miRNA-seq of peripheral blood and validated by exosomal RNA RT-qPCR in an independent RHD cohort versus healthy controls. Representative differentially expressed miRNAs were functionally evaluated using mimics/inhibitors in cell models via CCK-8, flow cytometry, RT-qPCR, and western blot, with target genes confirmed by dual-luciferase reporter assay. BCL2-overexpressing EPCs were constructed via lentivirus, and engineered exosomes were isolated through ultra-high-speed centrifugation and characterized. A Lewis rat RHD model was established, and therapeutic efficacy of tail vein-injected engineered exosomes was assessed by echocardiography and histopathology. Exosomal miR-6511b-3p was identified and validated as significantly upregulated in RHD patients, with its elevation inversely correlated with BCL2 expression. Dual-luciferase assays confirmed BCL2 as a direct target of miR-6511b-3p, which suppresses BCL2 to promote cardiomyocyte apoptosis. Functionally, miR-6511b-3p overexpression reduced cell viability and enhanced apoptosis, partially reversed by BCL2 restoration. BCL2-engineered EPC-derived exosomes enhanced cardiomyocyte protection by improving exosomal uptake, viability, and migration, while inhibiting apoptotic signaling. From an in vitro study, EPCBCL2-Exo restored viability, upregulated Bcl-2, downregulated Bax, and attenuated inflammatory/fibrotic responses by reducing IL-6 and TGF-\u03b21 secretion, inhibiting TGF-\u03b2/Smad3, and reducing \u03b1-SMA and Collagen I/III expression. Immunofluorescence confirmed reduced \u03b1-SMA-positive fibrotic transformation. From an in vivo study, EPCBCL2-Exo improved cardiac function, suppressed cardiomyocyte apoptosis, alleviated valvular and myocardial remodeling, and reduced fibrosis and inflammation. The miR-6511b-3p/Bcl-2 axis drives RHD via apoptosis and fibrosis, while EPCBCL2-Exo exerts cardioprotection by targeting this pathway. In RHD, elevated miR-6511b-3p levels are accompanied by downregulation of BCL2, which can accelerate cardiomyocyte apoptosis and inflammatory responses, thereby driving disease progression. EPCBCL2-Exo can modulate the miR-6511b-3p/Bcl-2 apoptotic pathway by improving cardiac function, reducing valvular fibrosis, and promoting myocardial repair. This strategy provides a new theoretical basis and therapeutic approach for early intervention and precise treatment of RHD.",
+        "year": 2026,
+        "journal": "Stem cell research & therapy",
+        "score": -10.499884605407715
+      },
+      {
+        "pmid": "43181117",
+        "title": "A near-infrared fluorescent probe for imaging hypoxia-associated nitroreductive activity in osteosarcoma.",
+        "abstract": "Hypoxia is a defining microenvironmental feature of solid tumors and is closely associated with osteosarcoma progression, metastasis, and therapeutic resistance. Nitroreductase (NTR)-associated reductive activity has been widely used as an activity-based indicator of tumor hypoxia; however, convenient near-infrared fluorescent probes suitable for monitoring NTR activity in osteosarcoma models are still needed. Herein, we report a near-infrared fluorescent probe, DCI-Cl-NO2, for NTR-responsive fluorescence activation and hypoxia-associated imaging in osteosarcoma. DCI-Cl-NO2 was constructed by caging the phenolic hydroxyl group of a chloro-substituted dicyanoisophorone fluorophore (DCI-Cl-OH) with a p-nitrobenzyl carbonate trigger. In the presence of NTR and NADH, the nitro group is reduced to an amino group, which immediately initiates p-aminobenzyl self-immolation to release DCI-Cl-OH and restore the intramolecular charge-transfer pathway, producing an OFF-to-ON near-infrared fluorescence response. The probe exhibits 21.5-fold fluorescence enhancement at 675\u202fnm within 30\u202fmin, with a detection limit of 2.5\u202fng/mL, high selectivity, and good biocompatibility. The sensing mechanism is validated through spectroscopic comparison, mass spectrometry, and theoretical calculations. In biological applications, DCI-Cl-NO2 enables fluorescence imaging of hypoxia-associated NTR activity in osteosarcoma cells, and visualizes hypoxic regions in tumor-bearing mice. This work provides a practical activity-based fluorescent tool for studying hypoxia-associated reductive biology in osteosarcoma and offers a chemical imaging strategy for hypoxia-related tumor analysis.",
+        "year": 2026,
+        "journal": "Spectrochimica acta. Part A, Molecular and biomolecular spectroscopy",
+        "score": -10.658989906311035
+      },
+      {
+        "pmid": "43181368",
+        "title": "The TCF15-OTX2 axis promotes esophageal squamous cell carcinoma progression and is associated with mitochondrial dysfunction-related apoptosis.",
+        "abstract": "Esophageal squamous cell carcinoma (ESCC) cells evade apoptosis, but the upstream transcriptional mechanisms remain incompletely defined. We found that transcription factor 15 (TCF15) was upregulated in ESCC tissues and cell lines. TCF15 depletion reduced cell growth, migration and invasion and increased apoptosis, accompanied by altered mitochondrial morphology and membrane potential. DNA pull-down, ChIP-qPCR and promoter reporter assays supported TCF15-dependent regulation of OTX2. Region-specific ChIP-qPCR and promoter mutagenesis further implicated the E3, E4 and E6 elements in promoter responsiveness. OTX2 overexpression partially reversed the cellular effects of TCF15 depletion and restored xenograft growth. In a 55-patient tissue microarray cohort, high TCF15 and OTX2 expression was associated with poorer overall survival. Separate multivariable Cox models in 48 patients showed that these associations persisted after adjustment for age, sex and TNM stage. These findings support a functional TCF15-OTX2 axis in ESCC growth and apoptosis regulation. The causal mitochondrial mechanism and clinical utility require further validation.",
+        "year": 2026,
+        "journal": "Cellular signalling",
+        "score": -10.676271438598633
+      },
+      {
+        "pmid": "43167608",
+        "title": "Baseline FIB-4 index is associated with persistent tricuspid regurgitation but provides no incremental predictive value beyond age after transcatheter atrial septal defect closure in adults: a longitudinal cohort study.",
+        "abstract": "Transcatheter closure is the first-line treatment for secundum atrial septal defect (ASD) and induces right cardiac reverse remodelling; however, residual pulmonary hypertension (residual PH) persists in 10%-30% of patients at 1 year. The fibrosis-4 (FIB-4) index is a validated surrogate marker of hepatic fibrosis with prognostic value in heart failure. This study aimed to characterise the longitudinal evolution of right cardiac parameters after closure and to determine whether FIB-4 provides incremental predictive value beyond established predictors for persistent moderate-to-severe tricuspid regurgitation (TR) and residual PH. This single-centre retrospective cohort study enrolled adults undergoing transcatheter secundum ASD closure (January 2021-April 2025). The primary endpoint was residual PH at 1 year, defined by the 2022 ESC/ERS echocardiographic high-probability criteria; the secondary endpoint was persistent moderate-to-severe TR. Multivariable logistic regression and likelihood-ratio tests assessed associations and the incremental value of FIB-4 in nested models; discrimination (C-statistic), calibration, Brier score and decision curve analysis were reported. Longitudinal trajectories were assessed with linear mixed-effects models. Of 143 patients with 1-year follow-up, 135 were included in the primary analyses after excluding 8 peri-operative pulmonary vasodilator users; residual PH and persistent moderate-to-severe TR occurred in 34 (25.2%) and 23 (17.0%) patients. TRV was the strongest predictor of residual PH (adjusted OR [aOR] 11.64, 95% CI 3.39-40.00). FIB-4 was associated with persistent TR adjusted for baseline TR grade (aOR 3.047, 95% CI 1.165-7.970) but not after additional adjustment for age (aOR 1.394, 95% CI 0.396-4.909; P\u2009=\u20090.605), and added no incremental predictive value beyond TR grade and age (likelihood-ratio test P\u2009=\u20090.609) or beyond TRV, age and NYHA class (P\u2009=\u20090.522). FIB-4 correlated weakly with right-sided haemodynamic parameters (rs\u2009=\u20090.27-0.34), but age correlated more strongly (rs\u2009=\u20090.36-0.37). In this cohort, FIB-4 was associated with persistent TR and right-sided haemodynamic parameters, but these associations were largely explained by age, and FIB-4 provided no incremental predictive value beyond established predictors. Age-containing composite indices such as FIB-4 should be used with caution as independent risk-stratification tools in adult ASD. Longitudinal characterisation of reverse remodelling remains valuable; multicentre prospective validation is warranted.",
+        "year": 2026,
+        "journal": "BMC cardiovascular disorders",
+        "score": -10.848388671875
+      }
+    ],
+    "errors": [
+      "The research question asks about how quantum entanglement enables quantum teleportation\u2014a fundamental quantum physics concept involving the transfer of quantum states between particles via entangled pairs. None of the retrieved publications (PMIDs 43161643\u201343167608) address quantum entanglement, quantum teleportation, quantum information theory, or related quantum physics principles. All publications are biomedical/clinical studies focused on: (1) nanotracer development for lymph node imaging (quantum dots as *semiconductor nanoparticles*, not quantum states), (2) exosome-based therapies for heart disease, (3) hypoxia imaging probes for cancer, (4) esophageal cancer mechanisms, and (5) atrial septal defect outcomes. The term 'quantum' in these papers refers to *classical nanomaterials* (e.g., quantum dots) or *biological processes*, not quantum mechanics. There is **zero relevance** to quantum entanglement or quantum teleportation. The publications contain no meaningful evidence for the research question."
+    ]
+  }
+]
