@@ -1,7 +1,13 @@
 # Validate research report
 def validate_report(report, results, query):
     errors = []
-    valid_pmids = {str(paper.pmid) for paper, _ in results}
+
+    # Support serialized and original retrieval results
+    valid_pmids = {
+        str(result["pmid"]) if isinstance(result, dict)
+        else str(result[0].pmid)
+        for result in results
+    }
 
     # Check summary
     if report.summary.strip().lower() == query.strip().lower():
@@ -25,6 +31,8 @@ def validate_report(report, results, query):
     # Check conflicting evidence
     for finding in report.conflicting_evidence:
         if len(set(finding.citations)) < 2:
-            errors.append("Conflicting evidence requires multiple publications")
+            errors.append(
+                "Conflicting evidence requires multiple publications"
+            )
 
     return errors

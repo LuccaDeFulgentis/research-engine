@@ -1,5 +1,4 @@
 from typing import TypedDict
-from generation.schemas import ResearchReport
 
 
 # Shared research workflow state
@@ -7,9 +6,9 @@ class ResearchState(TypedDict, total=False):
     query: str
     search_query: str
     limit: int
-    results: list
+    results: list[dict]
     context: str
-    report: ResearchReport | None
+    report: dict | None
     errors: list[str]
     attempts: int
     retrieval_attempts: int

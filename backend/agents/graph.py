@@ -1,4 +1,8 @@
+import json
+from uuid import uuid4
 from langgraph.graph import StateGraph, START, END
+from langgraph.checkpoint.postgres import PostgresSaver
+from agents.checkpoint import get_connection_string
 from agents.state import ResearchState
 from agents.nodes import (
     retrieve_node,
@@ -7,6 +11,7 @@ from agents.nodes import (
     generate_node,
     validate_node
 )
+
 
 MAX_ATTEMPTS = 3
 MAX_RETRIEVAL_ATTEMPTS = 3
@@ -52,7 +57,7 @@ def fail_node(state: ResearchState):
 
 
 # Construct research workflow
-def build_graph():
+def build_graph(checkpointer=None, interrupt_before=None):
     graph = StateGraph(ResearchState)
 
     # Register nodes
@@ -78,26 +83,49 @@ def build_graph():
     graph.add_edge("insufficient", END)
     graph.add_edge("fail", END)
 
-    return graph.compile()
+    return graph.compile(
+    checkpointer=checkpointer,
+    interrupt_before=interrupt_before
+)
 
 
+# Initialize graph without persistence for regression testing
 research_graph = build_graph()
 
 
 if __name__ == "__main__":
-    result = research_graph.invoke({
-        "query": "How does gene therapy treat Duchenne muscular dystrophy?",
-        "limit": 5,
-        "attempts": 0,
-        "retrieval_attempts": 0,
-        "errors": []
-    })
 
-    print("Status:", result["status"])
-    print("Retrieval attempts:", result["retrieval_attempts"])
-    print("Generation attempts:", result["attempts"])
-    print("Evidence feedback:", result.get("evidence_feedback"))
-    print("Errors:", result["errors"])
+    # Assign a unique identifier to the workflow
+    thread_id = str(uuid4())
 
-    if result.get("report"):
-        print(result["report"].model_dump_json(indent=2))
+    config = {
+        "configurable": {
+            "thread_id": thread_id
+        }
+    }
+
+    print("Thread ID:", thread_id)
+
+    # Execute workflow with PostgreSQL checkpointing
+    with PostgresSaver.from_conn_string(
+        get_connection_string()
+    ) as checkpointer:
+
+        graph = build_graph(checkpointer)
+
+        result = graph.invoke({
+            "query": "What MRI biomarkers predict Alzheimer's disease progression?",
+            "limit": 5,
+            "attempts": 0,
+            "retrieval_attempts": 0,
+            "errors": []
+        }, config=config)
+
+        print("Status:", result["status"])
+        print("Retrieval attempts:", result["retrieval_attempts"])
+        print("Generation attempts:", result["attempts"])
+        print("Evidence feedback:", result.get("evidence_feedback"))
+        print("Errors:", result["errors"])
+
+        if result.get("report"):
+            print(json.dumps(result["report"], indent=2))

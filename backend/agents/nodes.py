@@ -15,11 +15,23 @@ def retrieve_node(state: ResearchState):
 
     print(f"\nSearch query: {query}")
 
+    # Convert publications into serializable dictionaries
+    publications = []
+
     for paper, score in results:
         print(f"{score:.4f} | {paper.title}")
 
+        publications.append({
+            "pmid": str(paper.pmid),
+            "title": paper.title,
+            "abstract": paper.abstract,
+            "year": paper.year,
+            "journal": paper.journal,
+            "score": float(score)
+        })
+
     return {
-        "results": results,
+        "results": publications,
         "context": build_context(results),
         "retrieval_attempts": state.get("retrieval_attempts", 0) + 1,
         "status": "retrieved" if results else "no_results"
@@ -122,7 +134,7 @@ def generate_node(state: ResearchState):
         }
 
     return {
-        "report": report,
+        "report": report.model_dump(mode="json"),
         "attempts": attempts,
         "errors": [],
         "status": "generated"
@@ -134,8 +146,10 @@ def validate_node(state: ResearchState):
     if state.get("report") is None:
         return {"status": "invalid"}
 
+    report = ResearchReport.model_validate(state["report"])
+
     errors = validate_report(
-        state["report"],
+        report,
         state["results"],
         state["query"]
     )
