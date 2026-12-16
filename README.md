@@ -4,20 +4,18 @@ A biomedical literature research engine built with hybrid search, cross-encoder 
 
 ## Contents
 
-- [Why?](#why)
+- [Frontend](#frontend)
 - [System Architecture](#system-architecture)
 - [Installation](#installation)
 - [Usage](#usage)
 - [Evaluation](#evaluation)
 - [Repository Structure](#repository-structure)
 
-## Why?
+## Frontend
 
-I built this project to explore how AI agents can automate
-medical literature research. I was particularly interested
-in retrieval quality, persistent agent execution, model
-fine-tuning, and evaluating the reliability of LLM-generated
-research reports.
+<p align="center">
+  <img src="assets/frontend.png" width="400" alt="Frontend">
+</p>
 
 ## System Architecture
 

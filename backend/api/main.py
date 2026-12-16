@@ -5,10 +5,20 @@ from db.repository import save_publications
 from sqlalchemy.exc import SQLAlchemyError
 from retrieval.semantic_search import search_semantic
 from api.research import router as research_router
+from fastapi.middleware.cors import CORSMiddleware
 
 # Initialize API
 app = FastAPI(title="Research Engine API")
 app.include_router(research_router)
+
+# Allow requests from the local Next.js frontend
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"],
+)
 
 @app.get("/")
 def root():
