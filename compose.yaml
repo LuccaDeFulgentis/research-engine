@@ -24,6 +24,20 @@ services:
     depends_on:
       - db
 
+  worker:
+    build: ./backend
+    env_file:
+      - ./backend/.env
+    environment:
+      POSTGRES_HOST: db
+      OLLAMA_HOST: http://host.docker.internal:11434
+    command: python -u -m workers.worker
+    volumes:
+      - huggingface_cache:/root/.cache/huggingface
+    depends_on:
+      - db
+    restart: unless-stopped
+
 volumes:
   postgres_data:
   huggingface_cache:
